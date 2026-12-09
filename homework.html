@@ -3,87 +3,281 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dilshodbek — Web Programming Homework (K0126002)</title>
+<title>KODIRJONOV DILSHODBEK — Web Programming Homework (K0126002)</title>
 <style>
   :root {
-    --bg: #f6f7f9;
-    --card: #ffffff;
-    --text: #14181f;
-    --muted: #5b6573;
-    --line: #dfe3e8;
-    --accent: #1f5fd6;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1319;
-      --card: #171c24;
-      --text: #eef1f5;
-      --muted: #9aa5b4;
-      --line: #2a313c;
-      --accent: #6f9cff;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0f1319;
-    --card: #171c24;
-    --text: #eef1f5;
-    --muted: #9aa5b4;
-    --line: #2a313c;
-    --accent: #6f9cff;
+    --bg: #070b1a;
+    --card: #101830;
+    --text: #e8ecf8;
+    --muted: #9aa6c4;
+    --accent: #7fb2ff;
+    --line: #2a3c6e;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
   body {
+    margin: 0;
     background: var(--bg);
     color: var(--text);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    line-height: 1.6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    line-height: 1.55;
   }
-  main {
-    flex: 1;
-    width: 100%;
-    max-width: 44rem;
-    margin: 0 auto;
-    padding: 4rem 1.25rem 2rem;
-  }
-  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 .75rem; }
-  .sub { color: var(--muted); font-size: 1.1rem; margin: 0 0 2rem; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+  h1 { color: var(--accent); font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; margin: 0 0 .6rem; }
+  .sub { color: var(--muted); margin: 0 0 .2rem; }
+  .sub strong { color: var(--text); }
+  .id { color: var(--muted); margin: 0 0 2rem; }
+  .grid { display: grid; gap: 1rem; }
   .card {
     background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 1.25rem 1.5rem;
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 1.3rem 1.5rem;
   }
-  .card h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
-  .card p { margin: 0 0 .75rem; color: var(--muted); }
-  a { color: var(--accent); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: .9rem;
-    padding: 1.5rem 1rem;
-    border-top: 1px solid var(--line);
-  }
+  .card:hover { border-color: var(--accent); }
+  .card h2 { color: var(--accent); font-size: 1.5rem; margin: 0 0 .2rem; }
+  .path { color: var(--muted); margin: 0 0 .8rem; font-size: .95rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  a { color: var(--accent); font-weight: 600; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 1rem 2rem; }
 </style>
 </head>
 <body>
 <main>
   <h1>Web Programming — K0126002</h1>
-  <p class="sub">Homework by <strong>Dilshodbek</strong> · Gachon University</p>
+  <p class="sub">Homework by <strong>KODIRJONOV DILSHODBEK</strong> · Gachon University</p>
+  <p class="id">Student ID: 202637546</p>
 
-  <section class="card">
-    <h2>Final project</h2>
-    <p>TechNest, a demo online electronics store with 55 products.</p>
-    <a href="index.html">Open TechNest</a>
-  </section>
+  <div class="grid" id="grid">
+    <article class="card">
+      <h2>Portfolio</h2>
+      <p class="path">portfolio.html</p>
+      <div class="links">
+        <a href="portfolio.html">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/blob/main/portfolio.html" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 2.1</h2>
+      <p class="path">week 2.1</p>
+      <div class="links">
+        <a href="week%202.1/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%202.1" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 2.2</h2>
+      <p class="path">week2.2</p>
+      <div class="links">
+        <a href="week2.2/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week2.2" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 3-1</h2>
+      <p class="path">week 3-1</p>
+      <div class="links">
+        <a href="week%203-1/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%203-1" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 3-2</h2>
+      <p class="path">week 3-2</p>
+      <div class="links">
+        <a href="week%203-2/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%203-2" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 4.1</h2>
+      <p class="path">week 4.1</p>
+      <div class="links">
+        <a href="week%204.1/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%204.1" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 4.2</h2>
+      <p class="path">week 4.2</p>
+      <div class="links">
+        <a href="week%204.2/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%204.2" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 5.1</h2>
+      <p class="path">week 5.1</p>
+      <div class="links">
+        <a href="week%205.1/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%205.1" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 6.1</h2>
+      <p class="path">week 6.1</p>
+      <div class="links">
+        <a href="week%206.1/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%206.1" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 6.2</h2>
+      <p class="path">week 6.2</p>
+      <div class="links">
+        <a href="week%206.2/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%206.2" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 7.1</h2>
+      <p class="path">week 7.1</p>
+      <div class="links">
+        <a href="week%207.1/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%207.1" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 7.2</h2>
+      <p class="path">week 7.2</p>
+      <div class="links">
+        <a href="week%207.2/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%207.2" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 8.1</h2>
+      <p class="path">week 8.1</p>
+      <div class="links">
+        <a href="week%208.1/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%208.1" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 8-2</h2>
+      <p class="path">week 8-2</p>
+      <div class="links">
+        <a href="week%208-2/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%208-2" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 9-1</h2>
+      <p class="path">week 9-1</p>
+      <div class="links">
+        <a href="week%209-1/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%209-1" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 9-2</h2>
+      <p class="path">week 9-2</p>
+      <div class="links">
+        <a href="week%209-2/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%209-2" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 10-1</h2>
+      <p class="path">week 10-1</p>
+      <div class="links">
+        <a href="week%2010-1/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%2010-1" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Week 10-2</h2>
+      <p class="path">week 10-2</p>
+      <div class="links">
+        <a href="week%2010-2/">Open page</a>
+        <a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing/tree/main/week%2010-2" target="_blank" rel="noopener">View code</a>
+      </div>
+    </article>
+  </div>
 </main>
-<footer>© 2026 Dilshodbek · K0126002 Web Programming</footer>
+<footer>© 2026 KODIRJONOV DILSHODBEK · 202637546 · K0126002 Web Programming</footer>
+<script>
+/* Reads the whole GitHub repository (one request) and builds the cards.
+   For every folder it finds the real .html file, so "Open page" always works.
+   New folders you upload appear here by themselves. */
+(function () {
+  var USER = "qodirjonovdilshodbek16-hub", REPO = "web-programing";
+  var grid = document.getElementById("grid");
+  var TREE = "https://github.com/" + USER + "/" + REPO + "/tree/main/";
+  var BLOB = "https://github.com/" + USER + "/" + REPO + "/blob/main/";
+
+  function enc(path) { return path.split("/").map(encodeURIComponent).join("/"); }
+  function nums(name) { return (name.match(/\d+/g) || []).map(Number); }
+  function cmp(a, b) {
+    var x = nums(a), y = nums(b);
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      var d = (x[i] || 0) - (y[i] || 0);
+      if (d) return d;
+    }
+    return a.localeCompare(b);
+  }
+  function label(name) {
+    if (/^week/i.test(name)) return "Week " + name.replace(/^week\s*/i, "");
+    var n = name.replace(/\.html?$/i, "");
+    return n.charAt(0).toUpperCase() + n.slice(1);
+  }
+  function link(href, text, blank) {
+    var a = document.createElement("a");
+    a.href = href; a.textContent = text;
+    if (blank) { a.target = "_blank"; a.rel = "noopener"; }
+    return a;
+  }
+  function card(name, pages, codeHref) {
+    var a = document.createElement("article"); a.className = "card";
+    var h = document.createElement("h2"); h.textContent = label(name);
+    var p = document.createElement("p"); p.className = "path"; p.textContent = name;
+    var l = document.createElement("div"); l.className = "links";
+    if (pages.length) {
+      l.append(link(enc(pages[0]), "Open page"));
+      pages.slice(1).forEach(function (pg) {
+        l.append(link(enc(pg), pg.split("/").pop()));
+      });
+    }
+    l.append(link(codeHref, "View code", true));
+    a.append(h, p, l);
+    return a;
+  }
+  /* best page first: index.html, then shallowest path, then name */
+  function sortPages(list) {
+    return list.sort(function (a, b) {
+      var ai = /(^|\/)index\.html?$/i.test(a) ? 0 : 1;
+      var bi = /(^|\/)index\.html?$/i.test(b) ? 0 : 1;
+      return (ai - bi) || (a.split("/").length - b.split("/").length) || cmp(a, b);
+    });
+  }
+
+  fetch("https://api.github.com/repos/" + USER + "/" + REPO + "/git/trees/HEAD?recursive=1")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (data) {
+      var tree = data.tree || [];
+      var dirs = {};
+      tree.forEach(function (t) {
+        if (t.type === "blob" && t.path.indexOf("/") > -1 && /\.html?$/i.test(t.path)) {
+          var top = t.path.split("/")[0];
+          if (top.charAt(0) !== ".") (dirs[top] = dirs[top] || []).push(t.path);
+        }
+      });
+      var names = Object.keys(dirs);
+      var weeks = names.filter(function (n) { return /^week/i.test(n); }).sort(cmp);
+      var others = names.filter(function (n) { return !/^week/i.test(n); }).sort(cmp);
+      var hasPortfolio = tree.some(function (t) { return t.type === "blob" && t.path === "portfolio.html"; });
+      var out = [];
+      if (hasPortfolio) out.push(card("portfolio.html", ["portfolio.html"], BLOB + "portfolio.html"));
+      weeks.concat(others).forEach(function (n) {
+        out.push(card(n, sortPages(dirs[n]), TREE + enc(n)));
+      });
+      if (!out.length) return;
+      grid.textContent = "";
+      out.forEach(function (c) { grid.append(c); });
+    })
+    .catch(function () { /* keep the built-in cards */ });
+})();
+</script>
 </body>
 </html>
