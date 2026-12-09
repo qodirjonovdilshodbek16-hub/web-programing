@@ -257,10 +257,14 @@
     .then(function (data) {
       var tree = data.tree || [];
       var dirs = {};
+      /* every top-level folder gets a card, even if it has no .html file */
+      tree.forEach(function (t) {
+        if (t.type === "tree" && t.path.indexOf("/") === -1 && t.path.charAt(0) !== ".") dirs[t.path] = dirs[t.path] || [];
+      });
       tree.forEach(function (t) {
         if (t.type === "blob" && t.path.indexOf("/") > -1 && /\.html?$/i.test(t.path)) {
           var top = t.path.split("/")[0];
-          if (top.charAt(0) !== ".") (dirs[top] = dirs[top] || []).push(t.path);
+          if (dirs[top]) dirs[top].push(t.path);
         }
       });
       var names = Object.keys(dirs);
