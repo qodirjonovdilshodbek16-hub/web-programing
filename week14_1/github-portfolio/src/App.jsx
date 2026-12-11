@@ -1,7 +1,7 @@
 // App.jsx — all routes. HashRouter keeps URLs like #/projects/weather-wardrobe,
 // so GitHub Pages never shows its own 404 when a page is refreshed.
 // "case-study" is a fixed word, so React Router picks that route before the :name route.
-// Kodirjonov Dilshodbek · 202637546
+// Kodirjonov Dilshodbek · 202637456
 
 function App() {
   return (
