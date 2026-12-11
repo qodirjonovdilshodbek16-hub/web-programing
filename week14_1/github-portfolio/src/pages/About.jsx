@@ -1,5 +1,5 @@
 // pages/About.jsx — route "/about": my live GitHub profile (GET /users/:user) + skills and learning journey
-// Rajabbaev Nazarbek · 202637334
+// Kodirjonov Dilshodbek · 202637546
 
 function GitHubProfile() {
   const { data: user, loading, error, reload } = useFetch(gh.user());
