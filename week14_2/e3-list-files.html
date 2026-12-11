@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Week 14_2 | E3 · Listing Files and Their Sizes | Dilshodbek</title>
+<title>Week 14_2 | E3 · Listing Files and Their Sizes | KODIRJONOV DILSHODBEK</title>
 <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -67,13 +67,13 @@ tfoot td{font-weight:800}
 </style>
 </head>
 <body>
-<div class="top"><b>Dilshodbek</b><span>Web Programming · Week 14_2</span></div>
+<div class="top"><b>KODIRJONOV DILSHODBEK</b><span>Web Programming · Week 14_2</span></div>
 <div class="wrap">
 <h1>E3 · Listing Files and Their Sizes</h1>
 <p class="lead">My script <code>list-files.js</code> uses <code>fs.readdirSync</code> to read a folder, <code>fs.statSync</code> to get each size, skips folders and prints a total. In the browser you can do the same with a folder you choose (nothing is uploaded, it all stays on your computer).</p>
 <div id="root"></div>
 </div>
-<footer>&copy; 2026 Dilshodbek · Gachon University</footer>
+<footer>&copy; 2026 KODIRJONOV DILSHODBEK · Gachon University</footer>
 <script type="text/babel">
 const { useState, useEffect } = React;
 const FILES = {"list-files.js": "// list-files.js — lists the files in a folder with their sizes and a total (folders are skipped).\n//   node list-files.js            (current folder)\n//   node list-files.js ../node-lab\nconst fs = require(\"fs\");\nconst path = require(\"path\");\n\nfunction formatBytes(bytes) {\n  if (bytes < 1024) return bytes + \" B\";\n  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + \" KB\";\n  return (bytes / 1024 / 1024).toFixed(1) + \" MB\";\n}\n\nconst folder = path.resolve(process.argv[2] || process.cwd());\nconst files = [];\nlet skipped = 0;\n\nfor (const name of fs.readdirSync(folder)) {\n  const info = fs.statSync(path.join(folder, name));\n  if (info.isDirectory()) { skipped++; continue; }   // skip folders\n  files.push({ name, size: info.size });\n}\n\nfiles.sort((a, b) => b.size - a.size);               // biggest first\nconst total = files.reduce((sum, f) => sum + f.size, 0);\nconst width = Math.max(4, ...files.map(f => f.name.length));\n\nconsole.log(\"Folder: \" + folder + \"\\n\");\nconsole.log(\"File\".padEnd(width) + \"      Size\");\nconsole.log(\"-\".repeat(width + 10));\nfiles.forEach(f => console.log(f.name.padEnd(width) + formatBytes(f.size).padStart(10)));\nconsole.log(\"-\".repeat(width + 10));\nconsole.log((files.length + \" files\").padEnd(width) + formatBytes(total).padStart(10));\nif (skipped) console.log(\"(\" + skipped + \" folder\" + (skipped > 1 ? \"s\" : \"\") + \" skipped)\");\n"};
