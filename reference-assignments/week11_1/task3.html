@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Week 11-01 React Components & Props by Rajabbaev Nazarbek, Gachon University.">
-<title>Week 11-01 | React Components & Props — Rajabbaev Nazarbek</title>
+<meta name="description" content="Week 11-01 React Components & Props by KODIRJONOV DILSHODBEK, Gachon University.">
+<title>Week 11-01 | React Components & Props — KODIRJONOV DILSHODBEK</title>
 <style>
 :root{--bg:#ffffff;--soft:#ecebe6;--ink:#1f1f1d;--muted:#5f5f5a;--line:#e3e2dc;--green:#3f5e47;--card:#f7f7f4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Inter",Helvetica,Arial,sans-serif}
@@ -53,16 +53,16 @@ section.block{padding:50px 0 8px}.section-head h2{font-size:clamp(27px,4vw,38px)
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body>
-<nav class="nav"><a class="brand" href="../index.html">RN<span>.</span> / RAJABBAEV NAZARBEK</a><a class="back" href="../index.html">← Main page</a></nav>
+<nav class="nav"><a class="brand" href="../index.html">RN<span>.</span> / KODIRJONOV DILSHODBEK</a><a class="back" href="../index.html">← Main page</a></nav>
 <main class="wrap">
 <header class="hero">
 <div class="eyebrow">WEB PROGRAMMING · WEEK 11 · HOMEWORK 01</div>
 <h1>React Components<br><em>&amp; Props.</em></h1>
 <p class="lead">Reusable React components, props, and data-driven lists. Each exercise shows a live demo + the code.</p>
-<div class="chips"><span class="chip">Gachon University</span><span class="chip">Student ID 202637334</span><span class="chip">React 18 + JSX</span><span class="chip">Course K0126002</span></div>
+<div class="chips"><span class="chip">Gachon University</span><span class="chip">Student ID 202637546</span><span class="chip">React 18 + JSX</span><span class="chip">Course Web Programming</span></div>
 <div class="hero-grid">
-<div class="hero-card"><div class="eyebrow">STUDENT PROFILE</div><strong>Rajabbaev Nazarbek</strong><p>Student at Gachon University. Contact: <a href="mailto:rajabbaevnazarbek21@gmail.com">rajabbaevnazarbek21@gmail.com</a>. This page is my own Week 11 homework.</p></div>
-<div class="hero-card"><div class="hero-stat"><span>Student ID</span><b>202637334</b></div><div class="hero-stat"><span>Course</span><b>K0126002</b></div><div class="hero-stat"><span>Exercises</span><b>08</b></div></div>
+<div class="hero-card"><div class="eyebrow">STUDENT PROFILE</div><strong>KODIRJONOV DILSHODBEK</strong><p>Student at Gachon University. Contact: <a href="mailto:rajabbaevnazarbek21@gmail.com">rajabbaevnazarbek21@gmail.com</a>. This page is my own Week 11 homework.</p></div>
+<div class="hero-card"><div class="hero-stat"><span>Student ID</span><b>202637546</b></div><div class="hero-stat"><span>Course</span><b>Web Programming</b></div><div class="hero-stat"><span>Exercises</span><b>08</b></div></div>
 </div>
 </header>
 
@@ -92,8 +92,8 @@ section.block{padding:50px 0 8px}.section-head h2{font-size:clamp(27px,4vw,38px)
   &lt;p&gt;Student ID: {id}&lt;/p&gt;
   &lt;p&gt;Major: {major}&lt;/p&gt;&lt;/article&gt;;
 }
-&lt;StudentCard name="Rajabbaev Nazarbek"
-  id="202637334" major="Gachon University" /&gt;</pre></div></div></article>
+&lt;StudentCard name="KODIRJONOV DILSHODBEK"
+  id="202637546" major="Gachon University" /&gt;</pre></div></div></article>
 
 <article class="exercise"><div class="exercise-head"><span class="exercise-no">E3</span><h3>ProfileCard with Default Prop</h3></div><p class="exercise-desc"><code>avatarUrl</code> is optional, falls back to a default SVG.</p><div class="split"><div class="demo"><div id="profile-root"></div></div><div class="implementation"><pre class="code">function ProfileCard({ name, role, email,
   avatarUrl = DEFAULT_AVATAR }) {
@@ -133,7 +133,7 @@ section.block{padding:50px 0 8px}.section-head h2{font-size:clamp(27px,4vw,38px)
 
 <section class="reflection"><div class="eyebrow">04 / REFLECTION</div><h2>What I Practiced</h2><ul><li>Functional components return JSX.</li><li>Props pass data parent → child.</li><li>Default props make optional inputs safe.</li><li><code>.map()</code> + stable keys for lists.</li><li>Conditional rendering with <code>null</code>, <code>&amp;&amp;</code>, ternary.</li><li><code>props.children</code> makes wrappers flexible.</li></ul></section>
 </main>
-<footer class="footer">© 2026<br><strong>Rajabbaev Nazarbek | Gachon University · 202637334</strong><br>WEB PROGRAMMING · WEEK 11-01</footer>
+<footer class="footer">© 2026<br><strong>KODIRJONOV DILSHODBEK | Gachon University · 202637546</strong><br>WEB PROGRAMMING · WEEK 11-01</footer>
 
 <script type="text/babel">
 const {useState} = React;
@@ -149,8 +149,8 @@ function ProjectCard({project}) { return <article className="project"><div class
 function FilterBar({items,active,onChange}) { return <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"18px 0"}}>{items.map(item=><button className="filter" key={item} aria-pressed={active===item} onClick={()=>onChange(item)}>{item}</button>)}</div>; }
 function ProjectList({projects}) { return <div className="projects">{projects.map(p=><ProjectCard key={p.id} project={p}/>)}</div>; }
 function PortfolioGallery() { const [filter,setFilter]=useState("All"); const filters=["All",...new Set(projects.flatMap(p=>p.tech))]; const visible=filter==="All"?projects:projects.filter(p=>p.tech.includes(filter)); return <><FilterBar items={filters} active={filter} onChange={setFilter}/><ProjectList projects={visible}/></>; }
-function StudentProfileCard({name,studentId,major,year}) { return <article className="student"><div className="avatar">RN</div><h3>{name}</h3><p>{major}</p><dl><dt>Student ID</dt><dd>{studentId}</dd><dt>Year</dt><dd>{year}</dd><dt>Course</dt><dd>K0126002</dd></dl></article>; }
-function StudentDirectory() { const students=[{name:"Rajabbaev Nazarbek",studentId:"202637334",major:"Gachon University",year:"2026 — Present"}]; return <div className="directory">{students.map(s=><StudentProfileCard key={s.studentId} {...s}/>)}</div>; }
+function StudentProfileCard({name,studentId,major,year}) { return <article className="student"><div className="avatar">RN</div><h3>{name}</h3><p>{major}</p><dl><dt>Student ID</dt><dd>{studentId}</dd><dt>Year</dt><dd>{year}</dd><dt>Course</dt><dd>Web Programming</dd></dl></article>; }
+function StudentDirectory() { const students=[{name:"KODIRJONOV DILSHODBEK",studentId:"202637546",major:"Gachon University",year:"2026 — Present"}]; return <div className="directory">{students.map(s=><StudentProfileCard key={s.studentId} {...s}/>)}</div>; }
 function Greeting(){return <p>Hello, World!</p>;}
 function StudentCard({name,id,major}){return <div className="inner-card"><h4>{name}</h4><p>Student ID: {id}</p><p>Major: {major}</p></div>;}
 const DEFAULT_AVATAR="data:image/svg+xml,[STRIPPED]<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#ecebe6"/><circle cx="40" cy="29" r="14" fill="#3f5e47"/><path d="M12 78c2-18 13-28 28-28s26 10 28 28" fill="#3f5e47"/></svg>');
@@ -166,7 +166,7 @@ function mount(id,component){ReactDOM.createRoot(document.getElementById(id)).re
 mount("portfolio-root",<PortfolioGallery/>);
 mount("directory-root",<StudentDirectory/>);
 mount("greeting-root",<><Greeting/><Greeting/><Greeting/></>);
-mount("studentcard-root",<StudentCard name="Rajabbaev Nazarbek" id="202637334" major="Gachon University"/>);
+mount("studentcard-root",<StudentCard name="KODIRJONOV DILSHODBEK" id="202637546" major="Gachon University"/>);
 mount("profile-root",<ProfileCard name="Prof. Muxiddin Toshpulatov" role="Professor · Gachon University" email="muhiddin@gachon.ac.kr"/>);
 mount("notifications-root",<NotificationList/>);
 mount("children-root",<><Card title="Lecture Topics"><ul><li>Components</li><li>Props</li></ul></Card><Card title="Homework"><p>Build a student portfolio component.</p></Card></>);
