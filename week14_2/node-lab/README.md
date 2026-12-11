@@ -1,6 +1,6 @@
 # Week 14_2 Homework: a simple Node.js server
 
-Rajabbaev Nazarbek · Student ID 202637334 · K0126002 Web Programming
+Dilshodbek · Web Programming
 
 A small web server built with Node's built-in **http** module (no Express), **dotenv** for settings and **fs** for reading a file.
 
