@@ -1,5 +1,5 @@
 // pages/About.jsx — route "/about"
-// KODIRJONOV DILSHODBEK · 202637334
+// KODIRJONOV DILSHODBEK · 202637456
 
 function About() {
   return (
