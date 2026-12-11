@@ -1,5 +1,5 @@
 // github.js — GitHub API addresses and small helpers for showing repo data
-// Kodirjonov Dilshodbek · 202637546
+// Kodirjonov Dilshodbek · 202637456
 
 const GITHUB_USER = "qodirjonovdilshodbek16-hub";
 const GITHUB_API = "https://api.github.com";
