@@ -482,9 +482,12 @@
 
     /* ---- rendering ---- */
     art: function (prod, colorIndex) { return window.Art ? window.Art.draw(prod, colorIndex) : ""; },
-    photo: function (prod) {
-      /* Exact-model product photos sourced from product listings/manufacturer pages.
-         Unverified products use a labelled placeholder rather than a random image. */
+    photo: function (prod, colorIndex) {
+      /* Exact-model product photos. Variant photos can be added per product/color.
+         When a dedicated variant photo is unavailable, keep the real product photo
+         and update its color presentation instead of showing a broken/random image. */
+      var productPhotoVariants = {};
+
       var productPhotos = {
         3: "https://www.apple.com/v/iphone-air/h/images/overview/welcome/hero__c8vidxwr9imq_xlarge.jpg",
         4: "https://lcdn.mediagalaxy.ro/media/catalog/product/i/p/iphone_16e_white_05_958d8b4e.jpg",
@@ -542,9 +545,13 @@
         54: "https://cdnpro.eraspace.com/media/catalog/product/s/o/sony_dualsense_controller_-_1.jpg",
         55: "https://oceanrobotix.com/cdn/shop/files/Xbox_Wireless_Controller_black.jpg?v=1765868693"
       };
-      var src = productPhotos[prod.id];
+      var variants = productPhotoVariants[prod.id] || {};
+      var src = variants[colorIndex] || productPhotos[prod.id];
       if (!src) src = "https://placehold.co/900x700/e9eee9/244b36?text=" + encodeURIComponent(prod.name);
-      return '<img class="product-photo" src="' + src + '" alt="' + esc(prod.brand + " " + prod.name) + '" loading="lazy" onerror="this.onerror=null;this.src=&quot;https://placehold.co/900x700/e9eee9/244b36?text=' + encodeURIComponent(prod.name) + '&quot;">';
+      var color = prod.colors[colorIndex || 0] || prod.colors[0];
+      var tint = color ? color.h : "#ffffff";
+      var variantClass = variants[colorIndex] ? " has-variant-photo" : " color-preview";
+      return '<img class="product-photo' + variantClass + '" src="' + src + '" alt="' + esc(prod.brand + " " + prod.name + (color ? " - " + color.n : "")) + '" style="--selected-tint:' + tint + '" loading="lazy" onerror="this.onerror=null;this.src=&quot;https://placehold.co/900x700/e9eee9/244b36?text=' + encodeURIComponent(prod.name) + '&quot;">';
     },
     stockText: function (prod) {
       return prod.stock <= 5 ? "Only " + prod.stock + " left" : "In stock";
