@@ -2,7 +2,7 @@
 // writes the results to grades.json and prints a table.
 //   node grades.js                 (uses students.json next to this file)
 //   node grades.js my-class.json   (any other file)
-// Dilshodbek · [student ID hidden]
+// KODIRJONOV DILSHODBEK · [student ID hidden]
 
 const fs = require("fs");
 const path = require("path");
