@@ -1,8 +1,6 @@
 # Week 14_2 Personal Page: Node.js behind my portfolio's Contact form
 
-Rajabbaev Nazarbek · Student ID 202637334
-
-The Contact page of my React portfolio (`week14_1/github-portfolio`) can send its messages to this small
+Dilshodbek · The Contact page of my React portfolio (`week14_1/github-portfolio`) can send its messages to this small
 Node.js server. The server uses only Node's built-in **http** module (plus **dotenv**):
 
 | Request | What happens |
@@ -31,13 +29,13 @@ curl -X POST http://localhost:3001/api/contact -H "Content-Type: application/jso
 ## Put it online with Render (free)
 GitHub Pages can only host files, so the server needs a host that runs Node.js.
 1. Sign in at https://render.com with GitHub.
-2. **New → Web Service** → choose the repository `rajabbaevnazarbek21-glitch/web-programming`.
+2. **New → Web Service** → choose the repository `rajabbaevdilshodbek21-glitch/web-programming`.
 3. Settings: **Root Directory** `week14_2/portfolio-server` · **Runtime** Node · **Build Command** `npm install` ·
    **Start Command** `npm start` · **Instance Type** Free.
-4. **Environment Variables**: `ALLOWED_ORIGIN` = `https://rajabbaevnazarbek21-glitch.github.io` (Render sets `PORT` by itself).
-5. Create the service. When it shows **Live**, copy its address, e.g. `https://nazarbek-contact.onrender.com`.
+4. **Environment Variables**: `ALLOWED_ORIGIN` = `https://rajabbaevdilshodbek21-glitch.github.io` (Render sets `PORT` by itself).
+5. Create the service. When it shows **Live**, copy its address, e.g. `https://your-app.onrender.com`.
 6. On GitHub, edit `week14_1/github-portfolio/config.js` and set
-   `const CONTACT_API_URL = "https://nazarbek-contact.onrender.com/api/contact";` → commit.
+   `const CONTACT_API_URL = "https://your-app.onrender.com/api/contact";` → commit.
 7. Open the portfolio's Contact page, send a message, and look for the 📩 line in Render's **Logs**.
 
 Good to know: a free Render server falls asleep when nobody uses it, so the first message after a break can take
