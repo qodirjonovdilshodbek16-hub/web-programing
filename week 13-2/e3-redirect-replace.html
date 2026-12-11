@@ -59,13 +59,13 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:au
 </style>
 </head>
 <body>
-<div class="top"><b>KODIRJONOV DILSHODBEK</b><span>ID 202637334 · K0126002 Web Programming · Week 13_2</span></div>
+<div class="top"><b>KODIRJONOV DILSHODBEK</b><span>ID 202637456 · K0126002 Web Programming · Week 13_2</span></div>
 <div class="wrap">
 <h1>E3 · Redirect After Submit</h1>
 <p class="lead">Submit the form with and without <code>{ replace: true }</code> and watch the history stack. With replace, the form page is swapped for the success page, so Back skips the form.</p>
 <div id="root"></div>
 </div>
-<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<footer>&copy; 2026 Dilshodbek · Gachon University</footer>
 <script type="text/babel">
 const { useState, useEffect } = React;
 const { MemoryRouter, Routes, Route, Link, useLocation, useNavigate, useNavigationType } = ReactRouterDOM;
@@ -120,7 +120,7 @@ function SignUp() {
     <form onSubmit={handleSubmit}>
       <h2>📝 Sign-up form</h2>
       <label htmlFor="who">Your name</label>
-      <input id="who" value={name} onChange={e => setName(e.target.value)} placeholder="Nazarbek" />
+      <input id="who" value={name} onChange={e => setName(e.target.value)} placeholder="Dilshodbek" />
       <label className="check">
         <input type="checkbox" checked={useReplace} onChange={e => setUseReplace(e.target.checked)} />
         redirect with <code>{"{ replace: true }"}</code>
