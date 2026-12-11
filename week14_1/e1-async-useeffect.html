@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Week 14_1 | E1 · Why useEffect Can’t Be async | Rajabbaev Nazarbek</title>
+<title>Week 14_1 | E1 · Why useEffect Can’t Be async | Kodirjonov Dilshodbek</title>
 <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -55,13 +55,13 @@ pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;font-size:.
 </style>
 </head>
 <body>
-<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_1</span></div>
+<div class="top"><b>Kodirjonov Dilshodbek</b><span>ID 202637546 · Web Programming · Week 14_1</span></div>
 <div class="wrap">
 <h1>E1 · Why useEffect Can’t Be async</h1>
 <p class="lead">Both panels load the user you pick. The left one puts an <code>async</code> function <i>inside</i> the effect and returns a real cleanup. The right one makes the effect itself <code>async</code>, so it returns a Promise. It works on the first load, but <b>pick another user</b> and it breaks: React tries to call that Promise as the cleanup.</p>
 <div id="root"></div>
 </div>
-<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<footer>&copy; 2026 Dilshodbek · Gachon University</footer>
 <script type="text/babel">
 const { useState, useEffect } = React;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
