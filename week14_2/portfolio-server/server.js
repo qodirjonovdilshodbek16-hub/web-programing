@@ -1,7 +1,7 @@
 // server.js — the contact server for my portfolio (Node's http module, no Express)
 //   POST /api/contact   { name, email, reason, message }  -> checks it, saves it to messages.json, logs it
 //   GET  /              health check, so you can see the server is awake
-// Dilshodbek · 
+// KODIRJONOV DILSHODBEK · 
 
 require("dotenv").config();
 
@@ -10,7 +10,7 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = Number(process.env.PORT) || 3001;                  // Render sets PORT by itself
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://qodirjonovdilshodbek16-hub.github.io";
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://qodirjonovKODIRJONOV DILSHODBEK16-hub.github.io";
 const MESSAGES_FILE = path.join(__dirname, "messages.json");
 const MAX_BODY_BYTES = 10_000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -92,7 +92,7 @@ const server = http.createServer((req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
 
   if (req.method === "OPTIONS") return send(res, 204);                       // CORS pre-check from the browser
-  if (req.method === "GET" && pathname === "/") return send(res, 200, { status: "ok", service: "Dilshodbek's contact server" });
+  if (req.method === "GET" && pathname === "/") return send(res, 200, { status: "ok", service: "KODIRJONOV DILSHODBEK's contact server" });
   if (req.method === "POST" && pathname === "/api/contact") return handleContact(req, res);
   send(res, 404, { error: "Not found" });
 });
