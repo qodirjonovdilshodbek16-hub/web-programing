@@ -1,5 +1,5 @@
 // pages/Home.jsx — route "/"
-// Rajabbaev Nazarbek · 202637334
+// Kodirjonov Dilshodbek · 202637546
 
 function ProjectCard({ project }) {
   return (
