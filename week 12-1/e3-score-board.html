@@ -34,13 +34,13 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
 </style>
 </head>
 <body>
-<div class="top"><b>KODIRJONOV DILSHODBEK</b><span>ID 202637334 · K0126002 Web Programming · Week 12_1</span></div>
+<div class="top"><b>KODIRJONOV DILSHODBEK</b><span>ID 202637456 · K0126002 Web Programming · Week 12_1</span></div>
 <div class="wrap">
 <h1>E3 · Two-Player Scoreboard</h1>
 <p class="lead">The parent owns the state; children only display it.</p>
 <div id="root"></div>
 </div>
-<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<footer>&copy; 2026 Dilshodbek · Gachon University</footer>
 <script type="text/babel">
 const { useState } = React;
 
@@ -65,7 +65,7 @@ function ScoreBoard() {
     <>
       <p className="total">Total points: <strong>{total}</strong></p>
       <div className="players">
-        <PlayerScore name="Nazarbek" score={scores.p1} onAdd={() => add("p1")} />
+        <PlayerScore name="Dilshodbek" score={scores.p1} onAdd={() => add("p1")} />
         <PlayerScore name="Player 2" score={scores.p2} onAdd={() => add("p2")} />
       </div>
       <div style={{ textAlign: "center", marginTop: 14 }}>
