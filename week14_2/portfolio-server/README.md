@@ -1,6 +1,6 @@
 # Week 14_2 Personal Page: Node.js behind my portfolio's Contact form
 
-Dilshodbek · The Contact page of my React portfolio (`week14_1/github-portfolio`) can send its messages to this small
+KODIRJONOV DILSHODBEK · The Contact page of my React portfolio (`week14_1/github-portfolio`) can send its messages to this small
 Node.js server. The server uses only Node's built-in **http** module (plus **dotenv**):
 
 | Request | What happens |
@@ -29,10 +29,10 @@ curl -X POST http://localhost:3001/api/contact -H "Content-Type: application/jso
 ## Put it online with Render (free)
 GitHub Pages can only host files, so the server needs a host that runs Node.js.
 1. Sign in at https://render.com with GitHub.
-2. **New → Web Service** → choose the repository `qodirjonovdilshodbek16-hub/web-programing`.
+2. **New → Web Service** → choose the repository `qodirjonovKODIRJONOV DILSHODBEK16-hub/web-programing`.
 3. Settings: **Root Directory** `week14_2/portfolio-server` · **Runtime** Node · **Build Command** `npm install` ·
    **Start Command** `npm start` · **Instance Type** Free.
-4. **Environment Variables**: `ALLOWED_ORIGIN` = `https://qodirjonovdilshodbek16-hub.github.io` (Render sets `PORT` by itself).
+4. **Environment Variables**: `ALLOWED_ORIGIN` = `https://qodirjonovKODIRJONOV DILSHODBEK16-hub.github.io` (Render sets `PORT` by itself).
 5. Create the service. When it shows **Live**, copy its address, e.g. `https://your-app.onrender.com`.
 6. On GitHub, edit `week14_1/github-portfolio/config.js` and set
    `const CONTACT_API_URL = "https://your-app.onrender.com/api/contact";` → commit.
