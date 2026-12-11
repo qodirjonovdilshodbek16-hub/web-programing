@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f7f4"><title>Assignments — KODIRJONOV DILSHODBEK</title>
+<style>
+:root{--bg:#f4f7f4;--ink:#173b2d;--muted:#65756b;--green:#176b4a;--lime:#e5c943;--card:#fff;--line:#dce7df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:30px 20px}header>div,main,footer{max-width:1050px;margin:auto}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:24px}nav a{color:#f4df65;text-decoration:none;font-weight:700}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:0 0 10px}header p{margin:5px 0;color:#e3eee7}
+main{padding:26px 18px 50px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+input{flex:1;min-width:220px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+#status{color:var(--muted);font-size:.92rem}.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 15px #173b2d0b}
+.week h2{font-size:1.12rem;margin:0 0 10px}.task{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+.task a{color:var(--green);font-weight:700;text-decoration:none;white-space:nowrap}.task a:hover{text-decoration:underline}
+.task small{color:var(--muted)}.empty{color:#9b5a21}.btn{display:inline-block;padding:9px 14px;border-radius:8px;background:var(--lime);color:var(--ink);font-weight:800;text-decoration:none}
+footer{text-align:center;color:var(--muted);padding:18px}
+</style></head><body>
+<header><div><nav><a href="portfolio.html">← Portfolio</a><a href="homework.html">Homework overview</a><a href="https://github.com/qodirjonovdilshodbek16-hub/web-programing" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<h1>Web Programming Assignments</h1><p><strong>KODIRJONOV DILSHODBEK</strong> · Student ID: 202637546</p><p>Browse the available exercises and open each page in the browser.</p></div></header>
+<main><div class="toolbar"><input id="search" type="search" placeholder="Search weeks or tasks…" aria-label="Search assignments"><span id="status">Loading repository files…</span></div><div class="weeks" id="weeks"></div></main>
+<footer>© 2026 KODIRJONOV DILSHODBEK · Web Programming</footer>
+<script>
+(function(){
+const owner="qodirjonovdilshodbek16-hub",repo="web-programing",branch="HEAD";
+const api="https://api.github.com/repos/"+owner+"/"+repo+"/git/trees/"+branch+"?recursive=1";
+const pagesBase="https://"+owner+".github.io/"+repo+"/";
+const wrap=document.getElementById("weeks"),status=document.getElementById("status"),search=document.getElementById("search");
+let groups=[];
+function enc(p){return p.split("/").map(encodeURIComponent).join("/")}
+function isHtml(f){return f.size>0&&(/\.html?$/i.test(f.path)||/(^|\/)\d+\s*html$/i.test(f.path)||/\d+chtml$/i.test(f.path)||/\d+html$/i.test(f.path))}
+function title(p){return p.split("/").pop().replace(/\.html?$/i,"").replace(/\s*html$/i,"").replace(/\.html$/i,"").replace(/[-_]/g," ")}
+function render(){
+ const q=search.value.trim().toLowerCase();wrap.textContent="";
+ groups.forEach(g=>{
+  const tasks=g.files.filter(f=>(g.name+" "+f.path).toLowerCase().includes(q));
+  if(!tasks.length)return;
+  const card=document.createElement("section");card.className="week";
+  const h=document.createElement("h2");h.textContent=g.name+" · "+tasks.length+" available";card.appendChild(h);
+  tasks.forEach(f=>{
+   const row=document.createElement("div");row.className="task";
+   const name=document.createElement("span");name.textContent=title(f.path);
+   const a=document.createElement("a");a.textContent="Open page ↗";a.href=pagesBase+"run.html?file="+encodeURIComponent(f.path);
+   row.append(name,a);card.appendChild(row);
+  });wrap.appendChild(card);
+ });
+ if(!wrap.children.length)wrap.textContent="No matching assignments.";
+}
+fetch(api).then(r=>{if(!r.ok)throw Error("GitHub API request failed");return r.json()}).then(data=>{
+ const map={};
+ (data.tree||[]).forEach(f=>{if(f.type!=="blob"||!isHtml(f))return;const slash=f.path.indexOf("/");if(slash<0)return;const folder=f.path.slice(0,slash);(map[folder]||(map[folder]=[])).push(f)});
+ groups=Object.keys(map).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(name=>({name:name.replace(/^week\s*/i,"Week "),files:map[name].sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}))}));
+ status.textContent=groups.reduce((n,g)=>n+g.files.length,0)+" non-empty HTML assignments found in "+groups.length+" folders.";
+ render();
+}).catch(e=>{status.textContent="Could not load the assignment list: "+e.message;});
+search.addEventListener("input",render);
+})();
+</script></body></html>
