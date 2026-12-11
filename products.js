@@ -483,11 +483,21 @@
     /* ---- rendering ---- */
     art: function (prod, colorIndex) { return window.Art ? window.Art.draw(prod, colorIndex) : ""; },
     photo: function (prod) {
-      /* Search by the exact product name so cards do not all reuse one category image.
-         The image service returns a relevant product photo for the model being displayed. */
-      var query = encodeURIComponent(prod.brand + " " + prod.name + " " + prod.cat + " product");
-      var src = "https://loremflickr.com/900/700/" + query;
-      return '<img class="product-photo" src="' + src + '" alt="' + esc(prod.brand + " " + prod.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'https://placehold.co/900x700/e9eee9/244b36?text=' + encodeURIComponent(prod.name) + '\'">';
+      /* Verified model-specific product images. Add entries only after checking
+         that the image depicts the exact catalogue model. */
+      var productPhotos = {
+        1: "https://media.ldlc.com/r1600/ld/products/00/06/27/51/LD0006275160.jpg",
+        2: "https://re.now/cdn/shop/files/OPM-3146_Apple_iPhone17Pro_blue_image1.png?v=1760020632",
+        7: "https://de2kqc9pq55cj.cloudfront.net/_img_productos/samsung-s26-ultra-5g-12gb-256gb-violeta-foto1.jpg",
+        14: "https://www.vicomputer.nl/images/productimages/big/screenshot-2026-10-01-193904.png",
+        50: "https://store.nintendo.co.za/cdn/shop/files/NintendoSwitch2-HW-331_1400x1400.png?v=1747115653"
+      };
+      var src = productPhotos[prod.id];
+      if (!src) {
+        var query = encodeURIComponent(prod.brand + " " + prod.name + " " + prod.cat + " product");
+        src = "https://loremflickr.com/900/700/" + query;
+      }
+      return '<img class="product-photo" src="' + src + '" alt="' + esc(prod.brand + " " + prod.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\\'https://placehold.co/900x700/e9eee9/244b36?text=' + encodeURIComponent(prod.name) + '\\'">';
     },
     stockText: function (prod) {
       return prod.stock <= 5 ? "Only " + prod.stock + " left" : "In stock";
