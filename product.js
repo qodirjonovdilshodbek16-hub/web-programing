@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var low = p.stock <= 5;
     root.innerHTML =
       '<div class="crumbs"><a href="index.html">Home</a> / <a href="shop.html?cat=' + p.cat + '">' + S.cats[p.cat] + "</a> / " + S.esc(p.name) + "</div>" +
-      '<div class="pd"><div class="pd-art" style="--tint:' + c.h + '">' + S.photo(p) + "</div><div>" +
+      '<div class="pd"><div class="pd-art" style="--tint:' + c.h + '">' + S.photo(p, ci) + "</div><div>" +
       '<p class="pbrand">' + S.esc(p.brand) + (p.isNew ? " · New" : "") + "</p><h1>" + S.esc(p.name) + "</h1>" +
       "<p>" + S.esc(p.blurb) + "</p>" +
       '<div class="price">' + S.money(p.price) + "</div>" +
