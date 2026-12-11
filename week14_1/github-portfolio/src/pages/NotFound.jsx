@@ -1,5 +1,5 @@
 // pages/NotFound.jsx — any unknown URL (route "*")
-// Kodirjonov Dilshodbek · 202637546
+// Kodirjonov Dilshodbek · 202637456
 
 function NotFound() {
   const { pathname } = useLocation();
