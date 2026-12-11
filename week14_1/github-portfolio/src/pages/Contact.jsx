@@ -2,7 +2,7 @@
 // Week 14_2: when config.js has CONTACT_API_URL, each message is sent to my Node.js server
 // (week14_2/portfolio-server), which checks it, saves it with fs and logs it.
 // Without a server address the form only logs to the console, like in Week 13.
-// Rajabbaev Nazarbek · 202637334
+// Kodirjonov Dilshodbek · 202637546
 
 const BLANK_MESSAGE = { name: "", email: "", reason: "Project feedback", message: "" };
 const REASONS = ["Project feedback", "Internship or job opportunity", "Working together", "Question about my homework", "Just saying hi"];
