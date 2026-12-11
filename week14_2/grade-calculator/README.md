@@ -1,6 +1,6 @@
 # Week 14_2 Practice: Student Grade Calculator (Node.js command line + fs)
 
-Dilshodbek · ```bash
+KODIRJONOV DILSHODBEK · ```bash
 cd week14_2/grade-calculator
 node grades.js                 # reads students.json
 node grades.js my-class.json   # or any other file
