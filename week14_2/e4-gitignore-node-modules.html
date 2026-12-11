@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Week 14_2 | E4 · Why node_modules Stays Out of Git | Rajabbaev Nazarbek</title>
+<title>Week 14_2 | E4 · Why node_modules Stays Out of Git | Dilshodbek</title>
 <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -71,13 +71,13 @@ pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.
 </style>
 </head>
 <body>
-<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_2</span></div>
+<div class="top"><b>Dilshodbek</b><span>Web Programming · Week 14_2</span></div>
 <div class="wrap">
 <h1>E4 · Why node_modules Stays Out of Git</h1>
 <p class="lead"><code>node_modules</code> holds the packages that <code>npm install</code> downloads. You never commit it: it can be rebuilt at any time, it is huge, and part of it only works on the computer that installed it. Below are real numbers I measured, then a quick quiz.</p>
 <div id="root"></div>
 </div>
-<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<footer>&copy; 2026 Dilshodbek · Gachon University</footer>
 <script type="text/babel">
 const { useState, useEffect } = React;
 const GITIGNORES = {"node-lab/.gitignore": "# installed packages: rebuilt with \"npm install\" from package.json + package-lock.json\nnode_modules/\n\n# local settings and secrets\n.env\n", "portfolio-server/.gitignore": "node_modules/\n.env\n# saved messages contain visitors' emails: keep them out of Git\nmessages.json\n"};
@@ -165,7 +165,7 @@ function App() {
       <CodeViewer files={GITIGNORES} />
 
       <h2 className="sec">Fresh clone? Get node_modules back</h2>
-      <pre>{`$ git clone https://github.com/rajabbaevnazarbek21-glitch/web-programming
+      <pre>{`$ git clone https://github.com/rajabbaevdilshodbek21-glitch/web-programming
 $ cd web-programming/week14_2/node-lab
 $ npm install        # reads package.json + package-lock.json, recreates node_modules/
 $ npm start`}</pre>
