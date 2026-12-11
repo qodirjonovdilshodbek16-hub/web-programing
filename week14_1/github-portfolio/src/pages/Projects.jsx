@@ -1,5 +1,5 @@
 // pages/Projects.jsx — route "/projects": my case studies (data.js) + my live GitHub repositories (API)
-// Rajabbaev Nazarbek · 202637334
+// Kodirjonov Dilshodbek · 202637546
 
 function RepoCard({ repo }) {
   return (
