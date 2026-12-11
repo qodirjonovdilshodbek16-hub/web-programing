@@ -1,6 +1,6 @@
 # Week 14_1 Homework: GitHub-Powered Portfolio
 
-Kodirjonov Dilshodbek · Student ID 202637546 · Web Programming
+Kodirjonov Dilshodbek · Student ID 202637456 · Web Programming
 
 Live: https://qodirjonovdilshodbek16-hub.github.io/web-programing/week14_1/github-portfolio/
 
