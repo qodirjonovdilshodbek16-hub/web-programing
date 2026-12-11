@@ -14,7 +14,7 @@
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:5px 0 38px}.stat{display:flex;align-items:center;gap:12px;padding:15px 17px;background:#fff;border:1px solid var(--line);border-radius:16px}.stat-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:var(--green);font-size:17px}.stat b{display:block;font:800 22px Manrope;color:var(--forest)}.stat small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.7px}
 .section{padding-bottom:65px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}.section-head h2{margin:0;font:800 26px Manrope;letter-spacing:-1px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.loaded{padding:7px 11px;border-radius:30px;background:#e8eee6;color:var(--green);font-size:10px;font-weight:800;white-space:nowrap}
 .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px}.search{position:relative;flex:1}.search:before{content:"⌕";position:absolute;left:14px;top:6px;color:#809087;font-size:24px}.search input{width:100%;height:46px;padding:0 14px 0 41px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);font:inherit;outline:none}.search input:focus{border-color:#77a88a;box-shadow:0 0 0 4px #21865d15}.hint{font-size:11px;color:var(--muted)}
-.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.week{position:relative;overflow:hidden;padding:17px 17px 13px;border:1px solid var(--line);border-radius:18px;background:white;transition:.22s;animation:rise .35s both}.week:hover{transform:translateY(-4px);border-color:#bdd4c2;box-shadow:0 14px 32px #123b2d12}.week:after{content:"";position:absolute;right:-33px;top:-39px;width:95px;height:95px;border:1px solid #dce9dc;border-radius:50%;pointer-events:none}.week-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}.week-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--mint);font-size:18px}.count{padding:5px 8px;border-radius:20px;background:#edf4ec;color:var(--green);font-size:9px;font-weight:800}.week h2{position:relative;z-index:1;margin:14px 0 11px;font:800 17px Manrope;letter-spacing:-.4px}.task{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #edf0eb;font-size:11px}.task-name{min-width:0;overflow-wrap:anywhere;color:#52665a}.task a{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:8px;background:#f4f1d9;color:#355b3e;font-size:10px;font-weight:800}.task a:hover{background:var(--gold)}.empty{display:none;padding:30px;text-align:center;border:1px dashed var(--line);border-radius:16px;background:#fff;color:var(--muted);font-size:13px}
+.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.week{position:relative;overflow:hidden;padding:17px 17px 13px;border:1px solid var(--line);border-radius:18px;background:white;transition:.22s;animation:rise .35s both}.week:hover{transform:translateY(-4px);border-color:#bdd4c2;box-shadow:0 14px 32px #123b2d12}.week:after{content:"";position:absolute;right:-33px;top:-39px;width:95px;height:95px;border:1px solid #dce9dc;border-radius:50%;pointer-events:none}.week-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}.week-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--mint);font-size:18px}.count{padding:5px 8px;border-radius:20px;background:#edf4ec;color:var(--green);font-size:9px;font-weight:800}.week h2{position:relative;z-index:1;margin:14px 0 11px;font:800 17px Manrope;letter-spacing:-.4px}.task{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #edf0eb;font-size:11px}.task-name{min-width:0;overflow-wrap:anywhere;color:#52665a}.task a{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:8px;background:#f4f1d9;color:#355b3e;font-size:10px;font-weight:800}.task a:hover{background:var(--gold)}.task .unavailable{flex-shrink:0;padding:6px 9px;border-radius:8px;background:#f4f1e5;color:#8a7730;font-size:10px;font-weight:800}.empty{display:none;padding:30px;text-align:center;border:1px dashed var(--line);border-radius:16px;background:#fff;color:var(--muted);font-size:13px}
 footer{padding:22px 0 30px;border-top:1px solid var(--line);text-align:center;color:#89958d;font-size:11px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:850px){.hero{grid-template-columns:1fr}.sticker-stage{height:235px}.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:12px}.nav a:not(.pill){display:none}}@media(max-width:560px){.wrap{width:calc(100% - 28px)}.top{height:65px}.nav{gap:6px}.hero{padding:35px 0 22px;gap:20px}.hero h1{font-size:45px;letter-spacing:-2.5px}.hero p{font-size:13px}.sticker-stage{height:205px}.laptop{width:130px;height:94px;font-size:50px}.laptop:after{width:150px}.sticker-code{left:18px;top:23px}.sticker-mouse{right:20px;top:24px}.sticker-key{right:24px;bottom:20px}.sticker-chip{left:19px;bottom:25px}.stats{gap:7px;margin-bottom:30px}.stat{padding:10px 8px;gap:7px}.stat-icon{width:29px;height:29px;font-size:14px}.stat b{font-size:18px}.stat small{font-size:8px;letter-spacing:.2px}.section-head h2{font-size:23px}.toolbar{display:block}.hint{display:block;margin-top:8px}.weeks{grid-template-columns:1fr;gap:10px}.week{padding:15px}.section{padding-bottom:45px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
@@ -23,7 +23,7 @@ footer{padding:22px 0 30px;border-top:1px solid var(--line);text-align:center;co
 <main class="wrap">
 <section class="hero"><div><span class="eyebrow">✦ Gachon University · Coding workspace</span><h1>My Coding<br><span>Assignments.</span></h1><p>A little lab for big ideas. Explore weekly coding exercises, open your practice pages and keep building something new.</p><div class="identity"><span class="avatar">DK</span><span><b>KODIRJONOV DILSHODBEK</b><small>Student ID hidden · Web Programming</small></span></div></div>
 <div class="sticker-stage" aria-label="Decorative computer stickers"><span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><div class="sticker laptop">💻</div><div class="sticker sticker-code">&lt;/&gt;</div><div class="sticker sticker-mouse">🖱️</div><div class="sticker sticker-key">⌨️</div><div class="sticker-chip">CODE · CREATE · REPEAT</div></div></section>
-<section class="stats"><div class="stat"><span class="stat-icon">▦</span><span><b id="weeksCount">—</b><small>WEEKLY MODULES</small></span></div><div class="stat"><span class="stat-icon">⌘</span><span><b id="tasksCount">—</b><small>HTML EXERCISES</small></span></div><div class="stat"><span class="stat-icon">✧</span><span><b>2026</b><small>ACADEMIC YEAR</small></span></div></section>
+<section class="stats"><div class="stat"><span class="stat-icon">▦</span><span><b id="weeksCount">—</b><small>WEEKLY MODULES</small></span></div><div class="stat"><span class="stat-icon">⌘</span><span><b id="tasksCount">—</b><small>OPENABLE HTML PAGES</small></span></div><div class="stat"><span class="stat-icon">✧</span><span><b>2026</b><small>ACADEMIC YEAR</small></span></div></section>
 <section class="section"><div class="section-head"><div><h2>Explore assignments</h2><p>Choose a week and open an exercise preview.</p></div><span class="loaded" id="status">Loading assignments…</span></div>
 <div class="toolbar"><label class="search"><input id="search" type="search" placeholder="Search by week or exercise name…" aria-label="Search assignments"></label><span class="hint">Tip: try “week 12” or “task 1”.</span></div><div class="weeks" id="weeks"></div><div class="empty" id="empty">No matching exercises. Try another search.</div></section>
 </main><footer>Made with care ✦ KODIRJONOV DILSHODBEK · Web Programming</footer>
@@ -36,46 +36,42 @@ var GH="https://github.com/"+USER+"/"+REPO+"/tree/"+BRANCH+"/";
 var root=document.getElementById("weeks"),status=document.getElementById("status"),search=document.getElementById("search"),empty=document.getElementById("empty");
 var groups=[];
 function parseWeek(folder){
- var m=folder.match(/^week\s*(\d+)\s*[._-]\s*(\d+)$/i);
- if(!m)m=folder.match(/^week(\d+)\s*[._-]\s*(\d+)$/i);
+ var m=folder.match(/^week\s*(\d+)\s*[._-]\s*(\d+)$/i)||folder.match(/^week(\d+)\s*[._-]\s*(\d+)$/i);
  if(!m)return null;
  var major=Number(m[1]),minor=Number(m[2]);
  return major>=2&&major<=14?{major:major,minor:minor}:null;
 }
-function niceWeek(folder){
- var p=parseWeek(folder);
- return p?"Week "+p.major+"."+p.minor:folder;
-}
-function isHtmlWork(path){
- return /(?:\.html?|html)$/i.test(path);
-}
+function niceWeek(folder){var p=parseWeek(folder);return p?"Week "+p.major+"."+p.minor:folder;}
+function isHtmlWork(path){return /(?:\.html?|html)$/i.test(path);}
 function fileLabel(path){
- var name=path.split("/").pop();
- var compact=name.replace(/\s+/g,"");
- var oldStyle=compact.match(/^(\d+)c?html$/i);
+ var name=path.split("/").pop(),compact=name.replace(/\s+/g,""),oldStyle=compact.match(/^(\d+)c?html$/i);
  if(oldStyle)return "Exercise "+oldStyle[1];
  return name.replace(/\s*\.html?$/i,"").replace(/[_-]+/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
 }
 function encodedPath(path){return path.split("/").map(encodeURIComponent).join("/");}
 function render(){
- var q=search.value.trim().toLowerCase(),shown=0,total=0;
+ var q=search.value.trim().toLowerCase(),shown=0;
  root.replaceChildren();
  groups.forEach(function(g,i){
   var matching=g.files.filter(function(f){return !q||(g.name+" "+fileLabel(f.path)+" "+f.path).toLowerCase().includes(q);});
   if(q&&!matching.length&&!g.name.toLowerCase().includes(q))return;
-  shown++;total+=matching.length;
+  shown++;
   var card=document.createElement("section");card.className="week";
   var head=document.createElement("div");head.className="week-head";
   var icon=document.createElement("span");icon.className="week-icon";icon.textContent=["💻","⌨️","🖥️","🧩","⚡"][i%5];
-  var count=document.createElement("span");count.className="count";count.textContent=matching.length+" "+(matching.length===1?"exercise":"exercises");
+  var count=document.createElement("span");count.className="count";count.textContent=matching.length+" "+(matching.length===1?"HTML file":"HTML files");
   head.append(icon,count);
   var title=document.createElement("h2");title.textContent=g.name;
   card.append(head,title);
   matching.forEach(function(f){
    var row=document.createElement("div");row.className="task";
    var label=document.createElement("span");label.className="task-name";label.textContent=fileLabel(f.path);
-   var link=document.createElement("a");link.href="run.html?source="+encodeURIComponent(f.path);link.textContent="Preview ↗";
-   row.append(label,link);card.append(row);
+   if(f.size>0){
+    var link=document.createElement("a");link.href="run.html?source="+encodeURIComponent(f.path);link.textContent="Preview ↗";row.append(label,link);
+   }else{
+    var note=document.createElement("span");note.className="unavailable";note.textContent="Empty file";note.title="This file currently has 0 bytes in GitHub.";row.append(label,note);
+   }
+   card.append(row);
   });
   var folderRow=document.createElement("div");folderRow.className="task";
   var folderLabel=document.createElement("span");folderLabel.className="task-name";folderLabel.textContent="Complete week folder";
@@ -85,23 +81,24 @@ function render(){
  });
  empty.style.display=shown?"none":"block";
  if(!shown)empty.textContent="No matching weekly assignments. Try another search.";
- status.textContent=shown+" weeks · "+total+" openable HTML exercises";
 }
 fetch(API).then(function(r){if(!r.ok)throw Error("GitHub API returned "+r.status);return r.json();}).then(function(data){
  var map={};
  (data.tree||[]).forEach(function(item){
-  if(item.type!=="blob"||!item.size)return;
-  var folder=item.path.split("/")[0],week=parseWeek(folder);
-  if(!week||!isHtmlWork(item.path))return;
-  if(!map[folder])map[folder]=[];
-  map[folder].push({path:item.path});
+  if(item.type==="tree"&&!item.path.includes("/")&&parseWeek(item.path))map[item.path]=[];
+ });
+ (data.tree||[]).forEach(function(item){
+  if(item.type!=="blob"||!isHtmlWork(item.path))return;
+  var folder=item.path.split("/")[0];
+  if(map[folder])map[folder].push({path:item.path,size:item.size||0});
  });
  groups=Object.keys(map).map(function(folder){return{folder:folder,name:niceWeek(folder),week:parseWeek(folder),files:map[folder].sort(function(a,b){return a.path.localeCompare(b.path,undefined,{numeric:true});})};});
  groups.sort(function(a,b){return a.week.major-b.week.major||a.week.minor-b.week.minor;});
- var total=groups.reduce(function(n,g){return n+g.files.length;},0);
+ var total=groups.reduce(function(n,g){return n+g.files.filter(function(f){return f.size>0;}).length;},0);
+ var all=groups.reduce(function(n,g){return n+g.files.length;},0);
  document.getElementById("weeksCount").textContent=groups.length;
  document.getElementById("tasksCount").textContent=total;
- status.textContent=groups.length+" weeks · "+total+" exercises";
+ status.textContent=groups.length+" weeks · "+all+" HTML files · "+total+" ready to preview";
  render();
 }).catch(function(){
  status.textContent="Could not load";
