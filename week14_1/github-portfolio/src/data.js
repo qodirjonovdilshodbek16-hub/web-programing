@@ -1,12 +1,12 @@
 // data.js — all text and project data for the site (edit here, not in the pages)
-// Kodirjonov Dilshodbek · 202637546
+// Kodirjonov Dilshodbek · 202637456
 
 const SITE = "https://qodirjonovdilshodbek16-hub.github.io/web-programing/";
 
 const PROFILE = {
   name: "Kodirjonov Dilshodbek",
   short: "Dilshodbek",
-  studentId: "202637546",
+  studentId: "202637456",
   school: "Gachon University",
   course: "Web Programming",
   bio: "Web developer in training 💻 React · JavaScript · HTML/CSS · Gachon University · Open to internships and junior roles",
