@@ -10,7 +10,7 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = Number(process.env.PORT) || 3001;                  // Render sets PORT by itself
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://rajabbaevdilshodbek21-glitch.github.io";
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://qodirjonovdilshodbek16-hub.github.io";
 const MESSAGES_FILE = path.join(__dirname, "messages.json");
 const MAX_BODY_BYTES = 10_000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
