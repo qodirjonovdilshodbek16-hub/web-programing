@@ -164,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 35px;color:var(--muted);f
     Object.keys(folders).sort(function(a,b){var na=Number((a.match(/\d+/)||[0])[0]),nb=Number((b.match(/\d+/)||[0])[0]);return na-nb||a.localeCompare(b);}).forEach(function(n){cards.push(makeCard(n,folders[n]));});
     ["Week 14.1","Week 14.2"].forEach(function(label){var exists=Object.keys(folders).some(function(n){return n.toLowerCase().replace(/[ _-]/g,"").includes(label.toLowerCase().replace(/[ ._-]/g,""));});if(!exists)cards.push(makePending(label));});
     var portfolio=grid.firstElementChild;grid.textContent="";grid.appendChild(portfolio);cards.forEach(function(c){grid.appendChild(c);});
-    document.getElementById("weekCount").textContent=Object.keys(folders).length+2;
+    document.getElementById("weekCount").textContent=Object.keys(folders).filter(function(n){return /^week/i.test(n);}).length+2;
     render();
   }).catch(function(){
     ["Week 14.1","Week 14.2"].forEach(function(label){cards.push(makePending(label));});
