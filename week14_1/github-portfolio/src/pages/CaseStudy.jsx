@@ -1,5 +1,5 @@
 // pages/CaseStudy.jsx — route "/projects/case-study/:id" (my written case studies from data.js, no API)
-// Kodirjonov Dilshodbek · 202637546
+// Kodirjonov Dilshodbek · 202637456
 
 function CaseStudy() {
   const { id } = useParams(); // e.g. "weather-wardrobe"
