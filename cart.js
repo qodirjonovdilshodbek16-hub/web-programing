@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
     sum.style.display = "";
     list.innerHTML = '<div class="panel"><h2>Cart (' + S.count() + " items)</h2>" + items.map(function (it) {
       var p = it.product;
-      return '<div class="line"><a class="th" href="product.html?id=' + p.id + '">' + S.art(p, it.colorIndex) + "</a>" +
+      return '<div class="line"><a class="th" href="product.html?id=' + p.id + '">' + S.photo(p) + "</a>" +
         "<div><b><a href=\"product.html?id=" + p.id + '">' + S.esc(p.name) + "</a></b><br><small>" + S.esc(p.brand) + " · " + S.esc(it.color.n) + " · " + S.money(p.price) + " each</small><br>" +
         '<button class="link" type="button" data-rm="' + it.key + '">Remove</button></div>' +
         '<div><div class="stepper"><button type="button" data-dec="' + it.key + '" aria-label="Decrease">−</button><span>' + it.qty + '</span><button type="button" data-inc="' + it.key + '" aria-label="Increase">+</button></div>' +
