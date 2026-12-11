@@ -93,6 +93,7 @@ footer{border-top:1px solid var(--line);padding:21px 0 30px;text-align:center;co
    (data.tree||[]).forEach(function(item){if(item.type==="blob"){var root=item.path.split("/")[0];if(folders[root])folders[root].push(item);}});
    var names=Object.keys(folders).sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true});});
    names.forEach(function(name,i){allCards.push(createCard(name,folders[name],i));});
+   ["Week 14.1","Week 14.2"].forEach(function(name,i){if(!names.some(function(n){return n.toLowerCase()===name.toLowerCase();})){var placeholder=createCard(name,[],names.length+i);placeholder.dataset.name=name.toLowerCase();placeholder.dataset.ready="no";placeholder.querySelector(".week-desc").textContent="Week section restored. Original exercise files are not present in the repository yet.";placeholder.querySelector(".file-count").textContent="0 files";placeholder.querySelector(".week-link").removeAttribute("href");placeholder.querySelector(".week-link").textContent="Awaiting original files";allCards.push(placeholder);}});
    var pages=allCards.reduce(function(n,c){return n+(c.dataset.ready==="yes"?1:0);},0);
    document.getElementById("weekTotal").textContent=names.length;
    document.getElementById("pageTotal").textContent=pages;
