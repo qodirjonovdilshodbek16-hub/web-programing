@@ -503,7 +503,7 @@
         52: "https://techtack.com.au/cdn/shop/files/s1_8940608d-db3e-4297-94e2-d09d8cf57453.png?v=1754117113&width=3840",
         1: "https://media.ldlc.com/r1600/ld/products/00/06/27/51/LD0006275160.jpg",
         2: "https://re.now/cdn/shop/files/OPM-3146_Apple_iPhone17Pro_blue_image1.png?v=1760020632",
-        6: "https://bfasset.costco-static.com/U447IH35/as/js99z6rqvfmpj7z9m64qcm/4000443636-894_cobaltviolet_1?auto=webp&format=jpg",
+        6: "https://lh3.googleusercontent.com/PQS0KOU82tTCsOBdvn5mBl-srIscl1NwBVvIR8wsJKj3oC4-7i3QPtUrLRONTYSnj_w6re1y-0ANpsyajKcmGoiOLf5dEjYfC5c=w1604-h1200-rw-nu",
         7: "https://de2kqc9pq55cj.cloudfront.net/_img_productos/samsung-s26-ultra-5g-12gb-256gb-violeta-foto1.jpg",
         9: "https://multimedia.bbycastatic.ca/multimedia/products/500x500/193/19363/19363129.jpg",
         10: "https://www.au.com/adobe/dynamicmedia/deliver/dm-aid--92d7fa66-8387-4e31-b7b4-0e006b020f58/pixel10p_moonstone_01_d92aceb2690e766f.jpg?preferwebp=true&quality=90",
