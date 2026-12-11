@@ -1,5 +1,5 @@
 // pages/ProjectDetail.jsx — route "/projects/:id"
-// KODIRJONOV DILSHODBEK · 202637334
+// KODIRJONOV DILSHODBEK · 202637456
 
 function ProjectDetail() {
   const { id } = useParams(); // e.g. "weather-wardrobe"
