@@ -1,5 +1,5 @@
 // gradeLogic.js — checking, averaging and grading, shared by grades.js (Node) and the web page (browser)
-// Rajabbaev Nazarbek · 202637334
+// Dilshodbek · [student ID hidden]
 
 (function (root, factory) {
   const api = factory();
