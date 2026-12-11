@@ -1,5 +1,5 @@
 // pages/Home.jsx — route "/"
-// KODIRJONOV DILSHODBEK · 202637334
+// KODIRJONOV DILSHODBEK · 202637456
 
 function ProjectCard({ project }) {
   return (
