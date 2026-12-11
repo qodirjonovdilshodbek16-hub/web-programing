@@ -200,83 +200,45 @@
 <footer>© 2026 KODIRJONOV DILSHODBEK · 202637546 · K0126002 Web Programming</footer>
 <script>
 (function () {
-  var USER = "qodirjonovdilshodbek16-hub", REPO = "web-programing";
-  var grid = document.getElementById("grid");
-  var API = "https://api.github.com/repos/" + USER + "/" + REPO + "/git/trees/HEAD?recursive=1";
-  var WEB = "https://" + USER + ".github.io/" + REPO + "/";
-  var GH = "https://github.com/" + USER + "/" + REPO + "/";
-  function enc(p) { return p.split("/").map(encodeURIComponent).join("/"); }
-  function label(n) {
-    if (/^week/i.test(n)) return "Week " + n.replace(/^week\s*/i, "");
-    return n.replace(/\.html?$/i, "").replace(/[-_]/g, " ");
+  var USER="qodirjonovdilshodbek16-hub",REPO="web-programing";
+  var grid=document.getElementById("grid");
+  var API="https://api.github.com/repos/"+USER+"/"+REPO+"/git/trees/HEAD?recursive=1";
+  var BASE="https://"+USER+".github.io/"+REPO+"/";
+  var GH="https://github.com/"+USER+"/"+REPO+"/";
+  function label(n){return n.replace(/^week\s*/i,"Week ").replace(/[-_]/g," ");}
+  function makeLink(href,text,blank){var a=document.createElement("a");a.href=href;a.textContent=text;if(blank){a.target="_blank";a.rel="noopener";}return a;}
+  function isAssignmentFile(f){
+    return f.size>0 && (/(\.html?)$/i.test(f.path)||/(\shtml|\dhtml|\dchtml)$/i.test(f.path));
   }
-  function makeLink(href, text, blank) {
-    var a = document.createElement("a");
-    a.href = href; a.textContent = text;
-    if (blank) { a.target = "_blank"; a.rel = "noopener"; }
-    return a;
+  function makeCard(name,files){
+    var card=document.createElement("article");card.className="card";
+    var h=document.createElement("h2");h.textContent=label(name);
+    var p=document.createElement("p");p.className="path";p.textContent=name;
+    var links=document.createElement("div");links.className="links";
+    var pages=files.filter(isAssignmentFile).sort(function(a,b){
+      var ai=/(^|\/)index(\shtml|\.html?)$/i.test(a.path)?0:1;
+      var bi=/(^|\/)index(\shtml|\.html?)$/i.test(b.path)?0:1;
+      return ai-bi||a.path.localeCompare(b.path);
+    });
+    pages.forEach(function(f){
+      var href="run.html?file="+encodeURIComponent(f.path);
+      links.appendChild(makeLink(BASE+href,"Open "+f.path.slice(name.length+1)));
+    });
+    links.appendChild(makeLink(GH+"tree/HEAD/"+name.split("/").map(encodeURIComponent).join("/"),"View files",true));
+    if(!pages.length){var note=document.createElement("span");note.textContent="No non-empty HTML files yet";links.appendChild(note);}
+    card.append(h,p,links);return card;
   }
-  function makeCard(name, files) {
-    var card = document.createElement("article"); card.className = "card";
-    var h = document.createElement("h2"); h.textContent = label(name);
-    var p = document.createElement("p"); p.className = "path"; p.textContent = name;
-    var links = document.createElement("div"); links.className = "links";
-    var pages = files.filter(function (f) {
-      return f.size > 0 && /\.html?$/i.test(f.path);
-    }).sort(function (a, b) {
-      var ai = /(^|\/)index\.html?$/i.test(a.path) ? 0 : 1;
-      var bi = /(^|\/)index\.html?$/i.test(b.path) ? 0 : 1;
-      return ai - bi || a.path.localeCompare(b.path);
-    });
-    pages.forEach(function (f) {
-      var relative = f.path.slice(name.length + 1);
-      links.appendChild(makeLink(WEB + enc(f.path), /(^|\/)index\.html?$/i.test(f.path) ? "Open page" : "Open " + relative));
-    });
-    links.appendChild(makeLink(GH + "tree/main/" + enc(name), "View files", true));
-    card.append(h, p, links);
-    return card;
-  }
-  grid.textContent = "Loading assignments…";
-  fetch(API).then(function (r) {
-    if (!r.ok) throw new Error("GitHub API unavailable");
-    return r.json();
-  }).then(function (data) {
-    var tree = data.tree || [], folders = {};
-    tree.forEach(function (item) {
-      if (item.type === "tree" && item.path.indexOf("/") === -1 && item.path.charAt(0) !== ".") {
-        folders[item.path] = [];
-      }
-    });
-    tree.forEach(function (item) {
-      if (item.type === "blob") {
-        var top = item.path.split("/")[0];
-        if (folders[top]) folders[top].push(item);
-      }
-    });
-    var cards = [];
-    var portfolio = tree.find(function (x) { return x.type === "blob" && x.path === "portfolio.html" && x.size > 0; });
-    if (portfolio) {
-      var pc = document.createElement("article"); pc.className = "card";
-      var ph = document.createElement("h2"); ph.textContent = "Portfolio";
-      var pp = document.createElement("p"); pp.className = "path"; pp.textContent = "portfolio.html";
-      var pl = document.createElement("div"); pl.className = "links";
-      pl.append(makeLink(WEB + "portfolio.html", "Open page"), makeLink(GH + "blob/main/portfolio.html", "View code", true));
-      pc.append(ph, pp, pl); cards.push(pc);
-    }
-    Object.keys(folders).sort(function (a, b) {
-      var ax = a.match(/\d+/g) || [], bx = b.match(/\d+/g) || [];
-      for (var i = 0; i < Math.max(ax.length, bx.length); i++) {
-        var d = Number(ax[i] || 0) - Number(bx[i] || 0);
-        if (d) return d;
-      }
-      return a.localeCompare(b);
-    }).forEach(function (name) { cards.push(makeCard(name, folders[name])); });
-    grid.textContent = "";
-    if (!cards.length) { grid.textContent = "No assignment folders found."; return; }
-    cards.forEach(function (c) { grid.appendChild(c); });
-  }).catch(function () {
-    grid.textContent = "Could not load assignments right now. Please open the repository files on GitHub.";
-  });
+  grid.textContent="Loading assignments…";
+  fetch(API).then(function(r){if(!r.ok)throw new Error("GitHub API unavailable");return r.json();}).then(function(data){
+    var tree=data.tree||[],folders={};
+    tree.forEach(function(x){if(x.type==="tree"&&x.path.indexOf("/")===-1&&x.path.charAt(0)!==".")folders[x.path]=[];});
+    tree.forEach(function(x){if(x.type==="blob"){var top=x.path.split("/")[0];if(folders[top])folders[top].push(x);}});
+    var cards=[];
+    var portfolio=tree.find(function(x){return x.type==="blob"&&x.path==="portfolio.html"&&x.size>0;});
+    if(portfolio){var c=document.createElement("article");c.className="card";var h=document.createElement("h2");h.textContent="Portfolio";var p=document.createElement("p");p.className="path";p.textContent="portfolio.html";var l=document.createElement("div");l.className="links";l.append(makeLink(BASE+"portfolio.html","Open page"),makeLink(GH+"blob/HEAD/portfolio.html","View code",true));c.append(h,p,l);cards.push(c);}
+    Object.keys(folders).sort(function(a,b){var ax=a.match(/\d+/g)||[],bx=b.match(/\d+/g)||[];for(var i=0;i<Math.max(ax.length,bx.length);i++){var d=Number(ax[i]||0)-Number(bx[i]||0);if(d)return d;}return a.localeCompare(b);}).forEach(function(n){cards.push(makeCard(n,folders[n]));});
+    grid.textContent="";cards.forEach(function(c){grid.appendChild(c);});
+  }).catch(function(){grid.textContent="Could not load assignments. Open the repository on GitHub.";});
 })();
 </script>
 </body>
