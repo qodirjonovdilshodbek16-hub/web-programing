@@ -5,7 +5,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-  "message": "Welcome to Nazarbek's Node.js server 👋",
+  "message": "Welcome to Dilshodbek's Node.js server 👋",
   "routes": [
     "GET /",
     "GET /time",
@@ -28,8 +28,8 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-  "student": "Rajabbaev Nazarbek",
-  "course": "K0126002 Web Programming",
+  "student": "Dilshodbek",
+  "course": "Web Programming",
   "school": "Gachon University",
   "finalProject": {
     "name": "TravelTogether",
@@ -88,7 +88,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-  "message": "Welcome to Nazarbek's Node.js server 👋",
+  "message": "Welcome to Dilshodbek's Node.js server 👋",
   "routes": [
     "GET /",
     "GET /time",
