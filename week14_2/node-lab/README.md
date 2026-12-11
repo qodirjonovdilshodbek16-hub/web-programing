@@ -1,6 +1,6 @@
 # Week 14_2 Homework: a simple Node.js server
 
-Dilshodbek · Web Programming
+KODIRJONOV DILSHODBEK · Web Programming
 
 A small web server built with Node's built-in **http** module (no Express), **dotenv** for settings and **fs** for reading a file.
 
