@@ -1,6 +1,6 @@
 // routes.js — the server's routing rules as one plain function.
 // server.js (Node) and the "try it" page (browser) both load this file, so they answer the same way.
-// Dilshodbek · 
+// KODIRJONOV DILSHODBEK · 
 
 (function (root, factory) {
   const api = factory();
@@ -28,7 +28,7 @@
     if (path === "/") {
       return {
         status: 200,
-        body: { message: "Welcome to Dilshodbek's Node.js server 👋", routes: ROUTES.map(r => r.method + " " + r.path) },
+        body: { message: "Welcome to KODIRJONOV DILSHODBEK's Node.js server 👋", routes: ROUTES.map(r => r.method + " " + r.path) },
       };
     }
     if (path === "/time") {
