@@ -1,5 +1,5 @@
 // pages/Projects.jsx — route "/projects" (the tag filter lives in the URL: /projects?tag=React)
-// KODIRJONOV DILSHODBEK · 202637334
+// KODIRJONOV DILSHODBEK · 202637456
 
 const ALL_TAGS = ["All", ...new Set(PROJECTS.flatMap(p => p.tags))];
 
