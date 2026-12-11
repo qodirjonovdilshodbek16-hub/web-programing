@@ -1,5 +1,5 @@
 // pages/About.jsx — route "/about": my live GitHub profile (GET /users/:user) + skills and learning journey
-// Kodirjonov Dilshodbek · 202637546
+// Kodirjonov Dilshodbek · 202637456
 
 function GitHubProfile() {
   const { data: user, loading, error, reload } = useFetch(gh.user());
