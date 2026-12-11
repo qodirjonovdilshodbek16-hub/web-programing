@@ -49,13 +49,13 @@ input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}select{w
 </style>
 </head>
 <body>
-<div class="top"><b>KODIRJONOV DILSHODBEK</b><span>ID 202637334 · K0126002 Web Programming · Week 13_1</span></div>
+<div class="top"><b>KODIRJONOV DILSHODBEK</b><span>ID 202637456 · K0126002 Web Programming · Week 13_1</span></div>
 <div class="wrap">
 <h1>E2 · Postcard Contact Form</h1>
 <p class="lead">Name, email and message are checked when I press Send. Each problem appears beside its field; after a good send I get a thank-you and the postcard is cleared.</p>
 <div id="root"></div>
 </div>
-<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<footer>&copy; 2026 Dilshodbek · Gachon University</footer>
 <script type="text/babel">
 const { useState, useEffect } = React;
 const EMPTY = { name: "", email: "", message: "" };
@@ -109,7 +109,7 @@ function App() {
           <Field id="message" label="Message" error={errors.message}>
             <textarea id="message" name="message" value={values.message} onChange={handleChange}
               aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined}
-              placeholder="Hi Nazarbek, ..." />
+              placeholder="Hi Dilshodbek, ..." />
           </Field>
         </div>
         <div className="side">
