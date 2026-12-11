@@ -1,40 +1,84 @@
-<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Task List</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 12_1 | E2 · Quick To-Do List | KODIRJONOV DILSHODBEK</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <style>
-:root{color-scheme:light;--ink:#18352d;--muted:#60756d;--green:#176b50;--gold:#f2c94c;--paper:#f5f8f5}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-main{width:min(900px,calc(100% - 32px));margin:42px auto}.top{background:#e4f0e8;border:1px solid #c7ddce;border-radius:18px;padding:24px}
-h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px)}p{color:var(--muted)}.panel{margin-top:18px;background:white;border:1px solid #dce7df;border-radius:16px;padding:22px;box-shadow:0 8px 24px #173b2a0b}
-button{border:0;border-radius:10px;background:var(--green);color:white;padding:10px 15px;font-weight:650;cursor:pointer;margin:4px}button.secondary{background:#e5eee8;color:var(--ink)}
-input,textarea,select{display:block;width:100%;max-width:520px;padding:11px 12px;border:1px solid #c8d7cd;border-radius:9px;margin:8px 0 14px;font:inherit}label{display:block;font-weight:600;margin-top:10px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.result{padding:14px;background:#f1f7f2;border-radius:10px;margin-top:12px;min-height:42px}.item{padding:10px;border-bottom:1px solid #e7eee8;display:flex;justify-content:space-between;gap:10px}.done{text-decoration:line-through;color:#829188}.small{font-size:13px;color:var(--muted)}a{color:var(--green)}
-</style></head><body><main><header class="top"><div class="small">WEB PROGRAMMING · INTERACTIVE PRACTICE</div><h1>Task List</h1><p>Add tasks and mark them complete.</p></header><section class="panel"><div id="app"></div></section><p class="small">Self-contained HTML practice page · No installation required.</p></main>
-<script>
-const app=document.getElementById('app');const btn=(t,fn,sec=false)=>{const b=document.createElement('button');b.textContent=t;if(sec)b.className='secondary';b.onclick=fn;return b};
-const field=(ph,type='text')=>{const x=document.createElement('input');x.placeholder=ph;x.type=type;return x};
-const out=(s)=>{let d=document.getElementById('result');if(!d){d=document.createElement('div');d.id='result';d.className='result';app.append(d)}d.textContent=s};
-const add=(el)=>app.append(el);
-const title='Task List';
-switch('list'){
-case 'counter':{let n=0;const v=document.createElement('h2');v.textContent=n;add(v);const update=()=>v.textContent=n;add(btn('−',()=>{n--;update()},true));add(btn('+',()=>{n++;update()}));add(btn('Reset',()=>{n=0;update()},true));break}
-case 'toggle':{const b=btn('Show details',()=>{const p=document.getElementById('detail');p.hidden=!p.hidden;b.textContent=p.hidden?'Show details':'Hide details'});add(b);const p=document.createElement('p');p.id='detail';p.hidden=true;p.textContent='This detail panel is controlled by a button and the hidden property.';add(p);break}
-case 'name':{const x=field('Enter your name');add(x);add(btn('Display greeting',()=>out('Hello, '+(x.value.trim()||'student')+'!')));break}
-case 'student':case 'profile':case 'editor':{const n=field('Your name');const course=field('Your course');const bio=document.createElement('textarea');bio.placeholder='A short introduction';add(n);add(course);add(bio);add(btn('Update profile',()=>out((n.value||'Student')+' · '+(course.value||'Course not set')+' · '+bio.value)));break}
-case 'list':case 'tracker':{const x=field('Add a book or assignment');const list=document.createElement('div');add(x);add(btn('Add item',()=>{if(!x.value.trim())return;const item=document.createElement('div');item.className='item';const t=document.createElement('span');t.textContent=x.value;const done=btn('Mark done',()=>{t.classList.toggle('done');done.textContent=t.classList.contains('done')?'Undo':'Mark done'},true);item.append(t,done);list.append(item);x.value=''}));add(list);break}
-case 'hint':{const hints=['Study in short focused sessions.','Review your notes after class.','Break a large task into smaller steps.','Explain a new idea in your own words.'];let i=0;out(hints[0]);add(btn('Next hint',()=>out(hints[++i%hints.length])));break}
-case 'note':{const x=document.createElement('textarea');x.placeholder='Write your note here';x.rows=5;add(x);add(btn('Save note',()=>out('Saved for this page session: '+x.value)));add(btn('Clear',()=>{x.value='';out('Note cleared.')},true);break}
-case 'score':{let a=0,b=0;const v=document.createElement('h2');const upd=()=>v.textContent='Team A '+a+' — '+b+' Team B';add(v);add(btn('A +1',()=>{a++;upd()}));add(btn('B +1',()=>{b++;upd()}));add(btn('Reset',()=>{a=0;b=0;upd()},true);upd();break}
-case 'cart':{let total=0;const v=document.createElement('h3');const upd=()=>v.textContent='Cart total: $'+total.toFixed(2);add(v);[['Notebook',4],['Pen',2],['Backpack',25]].forEach(([n,p])=>add(btn('Add '+n+' ($'+p+')',()=>{total+=p;upd()})));add(btn('Clear cart',()=>{total=0;upd()},true);upd();break}
-case 'weather':{const x=field('Enter a city');add(x);add(btn('Show sample weather',()=>{const city=x.value.trim()||'Seoul';out(city+': 12°C · Partly cloudy · Sample data for interface practice.')}));out('Try Seoul, Incheon, or another city. This is sample data, not a live forecast.');break}
-case 'form':case 'contact':case 'feedback':{const n=field('Your name');const email=field('Email address','email');const msg=document.createElement('textarea');msg.placeholder='Your message or feedback';add(n);add(email);add(msg);add(btn('Submit',()=>out(!n.value.trim()||!email.validity.valid?'Please enter a name and valid email.':'Thank you, '+n.value+'! Your form is valid.')));break}
-case 'bio':{const x=document.createElement('textarea');x.maxLength=240;x.placeholder='Write your bio (up to 240 characters)';const count=document.createElement('p');count.textContent='0 / 240';x.oninput=()=>count.textContent=x.value.length+' / 240';add(x);add(count);break}
-case 'skills':{const skills=['HTML','CSS','JavaScript','React','Node.js'];skills.forEach(s=>{const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.style.display='inline-block';c.style.width='auto';l.append(c,document.createTextNode(' '+s));add(l)});add(btn('Show selected skills',()=>out([...app.querySelectorAll('input:checked')].map(x=>x.parentElement.textContent.trim()).join(', ')||'No skills selected.')));break}
-case 'links':{const p=document.createElement('p');p.innerHTML='<a href="#section">Jump to the section below</a>';add(p);const gap=document.createElement('div');gap.style.height='240px';add(gap);const s=document.createElement('div');s.id='section';s.className='result';s.textContent='You reached the in-page anchor target.';add(s);break}
-case 'params':{const p=new URLSearchParams(location.search);out('Current query parameter id: '+(p.get('id')||'not provided')+'. Try adding ?id=123 to the URL.');break}
-case 'redirect':{const v=document.createElement('p');v.textContent='Current demo route: '+location.hash;add(v);add(btn('Push route #about',()=>{history.pushState({},'','#about');v.textContent='Current demo route: '+location.hash}));add(btn('Replace with #contact',()=>{history.replaceState({},'','#contact');v.textContent='Current demo route: '+location.hash},true));add(btn('Back',()=>history.back(),true));break}
-case 'outlet':{const v=document.createElement('div');v.className='result';v.textContent='Home view';add(v);[['Home','Home view'],['About','About view'],['Contact','Contact view']].forEach(([n,t])=>add(btn(n,()=>v.textContent=t,true)));break}
-case 'catalog':{const courses=['HTML Basics','CSS Design','JavaScript Essentials','React Introduction','Node.js Backend'];const x=field('Search courses');const list=document.createElement('div');const draw=()=>{list.innerHTML='';courses.filter(c=>c.toLowerCase().includes(x.value.toLowerCase())).forEach(c=>{const d=document.createElement('div');d.className='item';d.textContent=c;list.append(d)})};x.oninput=draw;add(x);add(list);draw();break}
-case 'portfolio':{const h=document.createElement('h2');h.textContent='Student Portfolio';add(h);const p=document.createElement('p');p.textContent='Hello! I am a web programming student learning to build useful web experiences.';add(p);['About me','My projects','Skills','Contact'].forEach((s,i)=>{const d=document.createElement('div');d.className='result';d.textContent=s+': '+['A short introduction.','Project showcase coming soon.','HTML · CSS · JavaScript','Add your contact details here.'][i];add(d)});break}
-default:{const x=field('Enter a value');add(x);add(btn('Submit',()=>out('You entered: '+x.value)));break}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0fdfa;--card:#fff;--text:#1e293b;--muted:#64748b;--p:#0f766e;--a:#14b8a6;--soft:#ccfbf1;--line:#99f6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#051a0a;--card:#0b2017;--text:#d4edda;--muted:#86b89a;--p:#14b8a6;--a:#0f766e;--soft:#0f3a2a;--line:#1d5c45}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--p);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.top b{font-size:1.05rem}.top span{font-size:.85rem;opacity:.9}
+.wrap{max-width:600px;margin:24px auto;padding:22px;background:var(--card);border:2px solid var(--a);border-radius:16px}
+h1{font-size:1.3rem;color:var(--p);margin-bottom:4px}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+button{background:var(--a);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.92rem;font-weight:600;margin:4px 4px 4px 0;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px);background:var(--p)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:transparent;color:var(--p);border:2px solid var(--a)}
+input,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--card);color:var(--text)}
+input:focus,textarea:focus{outline:none;border-color:var(--p)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--p)}
+ul{list-style:none}
+li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-left:4px solid var(--a);background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:8px}
+.done{text-decoration:line-through;opacity:.55}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px}
+.ok{background:#dcfce7;color:#166534}.err{background:#fee2e2;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+.add-row{display:flex;gap:8px;margin-top:12px}.add-row input{flex:1}.add-row button{margin:0}
+</style>
+</head>
+<body>
+<div class="top"><b>KODIRJONOV DILSHODBEK</b><span>ID 202637334 · K0126002 Web Programming · Week 12_1</span></div>
+<div class="wrap">
+<h1>E2 · Quick To-Do List</h1>
+<p class="lead">Add tasks and delete them with filter.</p>
+<div id="root"></div>
+</div>
+<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<script type="text/babel">
+const { useState } = React;
+
+function App() {
+  const [tasks, setTasks] = useState([]);
+  const [text, setText] = useState("");
+
+  function addTask(e) {
+    if (e) e.preventDefault();
+    if (text.trim() === "") return;
+    setTasks(prev => [...prev, { id: Date.now(), text: text.trim() }]);
+    setText("");
+  }
+
+  function removeTask(id) {
+    setTasks(prev => prev.filter(t => t.id !== id));
+  }
+
+  return (
+    <>
+      {tasks.length === 0 ? <p>No tasks yet.</p> : (
+        <ul>
+          {tasks.map(t => (
+            <li key={t.id}>
+              <span>{t.text}</span>
+              <button className="secondary" aria-label={"Remove " + t.text} onClick={() => removeTask(t.id)}>✕</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="add-row">
+        <input value={text} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === "Enter") addTask(e); }} placeholder="New task" />
+        <button type="button" onClick={addTask}>Add</button>
+      </div>
+    </>
+  );
 }
-</script></body></html>
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
