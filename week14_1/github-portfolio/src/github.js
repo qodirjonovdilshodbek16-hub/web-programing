@@ -1,7 +1,7 @@
 // github.js — GitHub API addresses and small helpers for showing repo data
-// Rajabbaev Nazarbek · 202637334
+// Kodirjonov Dilshodbek · 202637546
 
-const GITHUB_USER = "rajabbaevnazarbek21-glitch";
+const GITHUB_USER = "qodirjonovdilshodbek16-hub";
 const GITHUB_API = "https://api.github.com";
 
 const gh = {
