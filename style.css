@@ -289,3 +289,29 @@ nav.main a:hover {
 .pcard.cat-wearables { background: #EDE9FE; }
 .pcard.cat-accessories { background: #FFEDD5; }
 .pcard.cat-gaming { background: #CFFAFE; }
+
+/* Real product photography and refreshed TechNest storefront */
+:root{--brand:#166534;--brand-d:#14532d;--accent:#eab308;--bg:#f7faf7;--surface:#fff;--surface2:#edf5ee;--line:#dce8de}
+:root[data-theme=dark]{--brand:#4ade80;--brand-d:#86efac;--accent:#facc15}
+body{background:var(--bg)!important;color:var(--text)}
+.hero{background:linear-gradient(120deg,#123d2b 0%,#166534 55%,#b38b08 130%);border-radius:0 0 34px 34px}
+.hero .btn{background:#facc15;color:#17351f;border-color:#facc15}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.hero-art a{padding:0;overflow:hidden;min-height:170px}
+.hero-art .product-photo{width:100%;height:190px;object-fit:cover;display:block;border-radius:16px}
+.product-photo{width:100%;height:210px;object-fit:cover;display:block;background:#eef2ee}
+.pthumb{padding:0;overflow:hidden;background:#eef2ee;min-height:210px}
+.pthumb .product-photo{height:220px;transition:transform .35s ease}
+.pcard:hover .pthumb .product-photo{transform:scale(1.045)}
+.cat{overflow:hidden;border-color:#dce8de}
+.cat .product-photo{height:125px;border-radius:12px;margin-bottom:12px}
+.pd-art{padding:0;overflow:hidden;background:#eef2ee}
+.pd-art .product-photo{height:440px;object-fit:cover}
+.line .th{padding:0;overflow:hidden}
+.line .th .product-photo{width:90px;height:90px;object-fit:cover;border-radius:10px}
+.btn{border-color:var(--brand);background:var(--brand)}
+.btn:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.topbar{background:#14532d}
+nav.main a.on,nav.main a:hover{background:#e8f3e9}
+.pbadge{background:#eab308;color:#172b1c}
+@media(max-width:600px){.product-photo{height:155px}.pthumb .product-photo{height:165px}.pd-art .product-photo{height:300px}.hero{border-radius:0 0 22px 22px}}
