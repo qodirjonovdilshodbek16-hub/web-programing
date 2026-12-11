@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realm Tactics — TechNest Games</title>
+<style>
+:root{--bg:#101a17;--panel:#192923;--line:#315044;--gold:#f2c66d;--mint:#7dd6ae;--muted:#a9bbb1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#284638,#101a17 55%);color:#f3f6f2;font:15px/1.5 system-ui,Arial,sans-serif}
+main{max-width:1050px;margin:auto;padding:24px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,5vw,44px);margin:0;letter-spacing:-1.5px}.sub{color:var(--muted);margin:5px 0 20px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--gold);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat,.panel{background:#192923eF;border:1px solid var(--line);border-radius:16px;padding:13px}.stat small{display:block;color:var(--muted)}.stat b{font-size:23px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:14px;align-items:start}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.tile{aspect-ratio:1;border:1px solid #456253;border-radius:12px;background:#263b30;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:.15s;min-width:0}.tile:hover{transform:translateY(-2px);border-color:var(--gold)}.tile .emoji{font-size:clamp(22px,4vw,34px)}.tile small{font-size:10px;color:#d3e0d8}.tile.you{background:linear-gradient(145deg,#1d7054,#194b3c);border-color:#65cba0}.tile.cpu{background:linear-gradient(145deg,#714a39,#482e29);border-color:#c68a69}.tile.selected{outline:3px solid var(--gold);outline-offset:1px}.tile.neutral{background:#344238}
+h2{font-size:18px;margin:0 0 10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+button{font:inherit;border:1px solid #456253;border-radius:11px;padding:10px;background:#263c31;color:#fff;cursor:pointer;font-weight:650}button:hover{border-color:var(--gold)}button.primary{background:#b47d2d;color:#17150f;border:0}button:disabled{opacity:.4;cursor:not-allowed}
+#log{color:var(--muted);font-size:13px;max-height:145px;overflow:auto;padding-left:18px} .help{color:var(--muted);font-size:13px}.footer{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.board{gap:5px}.tile{border-radius:9px}}
+</style></head>
+<body><main>
+<div class="top"><div><h1>⚔️ Realm Tactics</h1><div class="sub">A little kingdom. A big strategy. Your turn decides the realm.</div></div><span class="pill" id="turnLabel">YOUR TURN · 1</span></div>
+<div class="stats">
+<div class="stat"><small>🪙 Gold</small><b id="gold">12</b></div><div class="stat"><small>🌾 Food</small><b id="food">8</b></div><div class="stat"><small>🏡 Your lands</small><b id="lands">2</b></div><div class="stat"><small>⭐ Score</small><b id="score">0</b></div>
+</div>
+<div class="layout"><section class="panel"><h2>🗺️ The Realm</h2><p class="help">Select a neighboring neutral tile to claim it. Build farms for food or markets for gold.</p><div class="board" id="board"></div></section>
+<aside class="panel"><h2 id="tileTitle">Choose a tile</h2><p class="help" id="tileInfo">Tap one of your lands or a neighboring neutral tile to see what you can do.</p>
+<div class="actions"><button id="claim" class="primary" disabled>Claim · 4 gold</button><button id="farm" disabled>🌾 Farm · 5 gold</button><button id="market" disabled>🏪 Market · 5 gold</button><button id="end" >End turn ↗</button></div>
+<p class="help">Each turn gives you income. Claim land to expand your kingdom. The rival grows too. Reach 12 lands or 30 points to win.</p><h2 style="margin-top:18px">📜 Chronicle</h2><ul id="log"><li>Your realm begins with two lands. Choose your first expansion.</li></ul><button id="restart" style="width:100%;margin-top:8px">↻ New game</button></aside></div>
+<div class="footer">TechNest Games · Realm Tactics · Single-player strategy</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const terrain=[["🌲","Forest"],["⛰️","Highland"],["🌾","Meadow"],["💎","Crystal field"],["🌊","Lake"]];
+let cells, gold,food,turn,score,selected,done;
+function fresh(){cells=Array.from({length:25},(_,i)=>({owner:[6,18].includes(i)?"you":[8,16].includes(i)?"cpu":"neutral",type:["🌲","⛰️","🌾","💎","🌊"][((i*7+Math.floor(i/5)*3)%5)],building:""}));gold=12;food=8;turn=1;score=0;selected=6;done=false;log("Your realm begins with two lands. Choose your first expansion.");render()}
+function log(t){let li=document.createElement("li");li.textContent=t;$("log").prepend(li)}
+function near(a,b){return Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5))===1}
+function adjacent(i,owner){return cells.some((c,j)=>c.owner===owner&&near(i,j))}
+function render(){ $("gold").textContent=gold;$("food").textContent=food;$("lands").textContent=cells.filter(c=>c.owner==="you").length;$("score").textContent=score;$("turnLabel").textContent=(done?"GAME OVER":("YOUR TURN · "+turn));
+$("board").innerHTML="";cells.forEach((c,i)=>{let b=document.createElement("button");b.className="tile "+c.owner+(selected===i?" selected":"");let icon=c.owner==="you"?"🏰":c.owner==="cpu"?"🛡️":c.type;b.innerHTML='<span class="emoji">'+icon+'</span><small>'+(c.building||c.owner==="you"?"Your land":c.owner==="cpu"?"Rival":c.type)+'</small>';b.onclick=()=>{selected=i;render()};$("board").append(b)});
+let c=cells[selected];$("tileTitle").textContent=c.owner==="you"?"Your territory":c.owner==="cpu"?"Rival territory":"Unclaimed land";$("tileInfo").textContent=c.owner==="neutral"?"A "+c.type+" tile. "+(adjacent(selected,"you")?"It borders your kingdom.":"Claim land next to your kingdom to expand."):(c.owner==="you"?(c.building||"Your land is ready for development."):"The rival controls this territory.");
+$("claim").disabled=done||c.owner!=="neutral"||!adjacent(selected,"you")||gold<4;$("farm").disabled=done||c.owner!=="you"||!!c.building||gold<5;$("market").disabled=done||c.owner!=="you"||!!c.building||gold<5;$("end").disabled=done}
+$("claim").onclick=()=>{let c=cells[selected];if($("claim").disabled)return;gold-=4;c.owner="you";score+=2;log("You claimed a new "+c.type+" territory (+2 points).");check();render()};
+$("farm").onclick=()=>{let c=cells[selected];if($("farm").disabled)return;gold-=5;c.building="🌾 Farm";food+=3;score+=1;log("A farm was built. Food +3.");render()};
+$("market").onclick=()=>{let c=cells[selected];if($("market").disabled)return;gold-=5;c.building="🏪 Market";gold+=2;score+=2;log("A market opened. Your economy grows.");render()};
+$("end").onclick=()=>{if(done)return;turn++;let own=cells.filter(c=>c.owner==="you"),rival=cells.filter(c=>c.owner==="cpu");gold+=3+own.filter(c=>c.building==="🏪 Market").length*2;food+=own.filter(c=>c.building==="🌾 Farm").length;let options=cells.map((c,i)=>({c,i})).filter(x=>x.c.owner==="neutral"&&adjacent(x.i,"cpu"));if(options.length){let x=options[Math.floor(Math.random()*options.length)];x.c.owner="cpu";log("The rival expanded into a neighboring tile.");}if(turn%3===0&&rival.length)log("The rival is gathering resources.");check();render()};
+function check(){let n=cells.filter(c=>c.owner==="you").length;if(n>=12||score>=30){done=true;log("🏆 Victory! Your realm has flourished.");}else if(cells.filter(c=>c.owner==="cpu").length>=12){done=true;log("The rival controls most of the realm. Start a new game and try another strategy.");}}
+$("restart").onclick=()=>fresh();fresh();
+})();
+</script></body></html>
