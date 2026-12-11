@@ -483,16 +483,11 @@
     /* ---- rendering ---- */
     art: function (prod, colorIndex) { return window.Art ? window.Art.draw(prod, colorIndex) : ""; },
     photo: function (prod) {
-      var photos = {
-        phones: "https://images.unsplash.com/photo-1511709268805-3e7a8f4b6f2a?auto=format&fit=crop&w=900&q=85",
-        laptops: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
-        tablets: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85",
-        audio: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85",
-        wearables: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
-        accessories: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=85",
-        gaming: "https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=900&q=85"
-      };
-      return '<img class="product-photo" src="' + (photos[prod.cat] || photos.accessories) + '" alt="' + esc(prod.brand + " " + prod.name) + '" loading="lazy">';
+      /* Search by the exact product name so cards do not all reuse one category image.
+         The image service returns a relevant product photo for the model being displayed. */
+      var query = encodeURIComponent(prod.brand + " " + prod.name + " " + prod.cat + " product");
+      var src = "https://loremflickr.com/900/700/" + query;
+      return '<img class="product-photo" src="' + src + '" alt="' + esc(prod.brand + " " + prod.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'https://placehold.co/900x700/e9eee9/244b36?text=' + encodeURIComponent(prod.name) + '\'">';
     },
     stockText: function (prod) {
       return prod.stock <= 5 ? "Only " + prod.stock + " left" : "In stock";
