@@ -1,5 +1,5 @@
 // components/FetchStatus.jsx — the same loading and error look for every request
-// Kodirjonov Dilshodbek · 202637546
+// Kodirjonov Dilshodbek · 202637456
 
 function FetchStatus({ loading, error, onRetry, what }) {
   if (loading) {
