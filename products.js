@@ -483,20 +483,52 @@
     /* ---- rendering ---- */
     art: function (prod, colorIndex) { return window.Art ? window.Art.draw(prod, colorIndex) : ""; },
     photo: function (prod) {
-      /* Verified model-specific product images. Add entries only after checking
-         that the image depicts the exact catalogue model. */
+      /* Exact-model product photos sourced from product listings/manufacturer pages.
+         Unverified products use a labelled placeholder rather than a random image. */
       var productPhotos = {
         1: "https://media.ldlc.com/r1600/ld/products/00/06/27/51/LD0006275160.jpg",
         2: "https://re.now/cdn/shop/files/OPM-3146_Apple_iPhone17Pro_blue_image1.png?v=1760020632",
+        6: "https://bfasset.costco-static.com/U447IH35/as/js99z6rqvfmpj7z9m64qcm/4000443636-894_cobaltviolet_1?auto=webp&format=jpg",
         7: "https://de2kqc9pq55cj.cloudfront.net/_img_productos/samsung-s26-ultra-5g-12gb-256gb-violeta-foto1.jpg",
+        9: "https://multimedia.bbycastatic.ca/multimedia/products/500x500/193/19363/19363129.jpg",
+        10: "https://www.au.com/adobe/dynamicmedia/deliver/dm-aid--92d7fa66-8387-4e31-b7b4-0e006b020f58/pixel10p_moonstone_01_d92aceb2690e766f.jpg?preferwebp=true&quality=90",
+        11: "https://s3-ap-southeast-2.amazonaws.com/wc-prod-pim/JPEG_1000x1000/GP10PX512M_google_pixel_10_pro_xl_512g_moonstone.jpg",
+        12: "https://cdn.idealo.com/folder/Product/205561/5/205561545/s10_produktbild_max/oneplus-13-512gb-midnight-ocean.jpg",
+        13: "https://cdn.viettablet.com/images/detailed/76/macbook-air-m5-13inch-1.png",
         14: "https://www.vicomputer.nl/images/productimages/big/screenshot-2026-10-01-193904.png",
-        50: "https://store.nintendo.co.za/cdn/shop/files/NintendoSwitch2-HW-331_1400x1400.png?v=1747115653"
+        15: "https://lmt-web.mstatic.lv/eshop/37692/1-apple-macbook-pro-14-m5-silver.png",
+        17: "https://image.sofmap.com/images/product/pim/4549576268545_A01.jpg?v=20012001",
+        18: "https://assets.office-discount.de/img/30/17/Zoom_m2759490.jpg?height=800&impolicy=fit&width=800",
+        19: "https://www.usucampusstore.com/Website-Images/Item%20Images/Apple%20iPad%20Mini%20A17%20Pro.1.jpeg?resizeh=1200&resizeid=5&resizew=1200",
+        20: "https://www.pbtech.co.nz/imgprod/T/A/TABAPP975025611__2.jpg",
+        21: "https://cdn.tanguay.ca/images/products/1920px/1027189.jpg",
+        22: "https://online24.market/wa-data/public/shop/products/70/28/132870/images/522895/522895.970.webp",
+        23: "https://haeri.store/upload/products/1-1_b16078f2.webp",
+        24: "https://youget.pt/190765-large_default/auriculares-apple-airpods-4-white.jpg",
+        25: "https://cdn.ipadizate.com/2025/02/powerbeats-pro-2-en-color-naranja-electrizante.jpeg?width=1200",
+        26: "https://hificentre.com/cdn/shop/files/Ace_2_1600x.png?v=1719950016",
+        27: "https://cdn.mos.cms.futurecdn.net/QfLWiGQFpFeHSPKqPxuT6V.jpg",
+        29: "https://www.ravate.com/663932-large_default/enceinte-portable-bluetooth-flip-7-bleu-jbl-jblflip7blu.jpg",
+        30: "https://de.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw59caaa34/LS_JBL_CHARGE_6_BLACK_FRONT_023_x1.png?sh=680&sw=680",
+        32: "https://www.jumpplus.com/cdn/shop/files/IMG-13891606_m_jpg_0.jpg?v=1765493694",
+        33: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQTP3?.v=MVJhVmI0YmhYQVJ5Y0VDdzF1YWp3MmorYzFkTG5HaE9wejd5WUxYZjRMOHoveDdpQVpwS0ltY2w2UW05aU90TzVtaW9peGdOaitwV1Nxb1VublZoTVE&fmt=jpeg&hei=2000&qlt=90&wid=2000",
+        34: "https://iplanet.one/cdn/shop/files/IMG-18067159_m_jpeg_1_74767694-023f-4a19-9f30-57eb4f6c7183.jpg",
+        35: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MGCC4_VW_34FR%2Bwatch-case-49-titanium-natural-ultra3_VW_34FR%2Bwatch-face-49-ocean-ultra3_VW_34FR_GEO_SE?.v=T1lWTTZnNjJ0cHU5TWZLUktueGVoS1ZGV0ZiSDllNHd6YWJwdVV2Z2xBWm9SMGMvQkpTNDBiSVZSVExOcXdwL21waDNwS2JiYllsTkdSSzZVQyt6UTA3TEpxSjk0aTYwUmxLdzg5clk4Qk0xWnhmaFhNViswRU85Z2dveDI0TEw0aWpWeFpkUTJ1WG5tY1RtVEFwbnJIRUhhR3YvdDhHYVk5YjJaRjFaWlBlSDd4QlRJMGsyaTIwbXJyNEFBKzNPNEpOdGR1V2JteTBpdkwyWm5OMGZCOVBUTU9zT25BMzFDL2JuL3BnWkJhNA&bgc=fafafa&fmt=p-jpg&hei=720&qlt=80&trim=1&wid=752",
+        36: "https://static01.galaxus.com/productimages/3/4/6/7/4/6/4/2/4/7/1/9/4/4/2/8/3/0/7/019933ad-b655-768e-907f-5146395f5b2e_sea.jpeg",
+        37: "https://images.samsung.com/jp/galaxy-watch8/feature/galaxy-watch8-band-sport-band-tb-white.jpg?imbypass=true",
+        39: "https://cdn.centralpoint.be/objects/multimedia/7/743/3718177_148478470_smartwatches-google-pixel-watch-4-ga10849-eu.jpg",
+        40: "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1699892328-61wn2jfhBkL.jpg?crop=1xw%3A1xh%3Bcenter%2Ctop&resize=980%3A%2A",
+        45: "https://media-www.sportchek.ca/product/div-01-hardgoods/dpt-48-electronics/sdpt-14-navigation/333566694/apple-airtag-4-pack-7aa7a652-f7db-4092-937e-fb14c4ddc77d-jpgrendition.jpg?imdensity=1&impolicy=gZoom&imwidth=1244",
+        47: "https://jumbosouq.com/_next/image?q=75&url=https%3A%2F%2Fadmin.js.qa%2Fmedia%2Fcatalog%2Fproduct%2Fcache%2Fad992bc691f4810f5e4a3ed19a3544f2%2F6%2F0%2F603001000005807_1.jpg&w=3840",
+        49: "https://origin.vodafone.nl/content/dam/vodafone/telefoon/iphone/device-accessories/Apple-MagSafe-oplader.jpeg",
+        50: "https://store.nintendo.co.za/cdn/shop/files/NintendoSwitch2-HW-331_1400x1400.png?v=1747115653",
+        51: "https://cdn.grupoelcorteingles.es/SGFM/dctm/MEDIA03/202409/26/00198950000145____6__1200x1200.jpg",
+        53: "https://www.proshop.at/Images/915x900/3359997_e002b9e5769a.png",
+        54: "https://cdnpro.eraspace.com/media/catalog/product/s/o/sony_dualsense_controller_-_1.jpg",
+        55: "https://oceanrobotix.com/cdn/shop/files/Xbox_Wireless_Controller_black.jpg?v=1765868693"
       };
       var src = productPhotos[prod.id];
-      if (!src) {
-        var query = encodeURIComponent(prod.brand + " " + prod.name + " " + prod.cat + " product");
-        src = "https://loremflickr.com/900/700/" + query;
-      }
+      if (!src) src = "https://placehold.co/900x700/e9eee9/244b36?text=" + encodeURIComponent(prod.name);
       return '<img class="product-photo" src="' + src + '" alt="' + esc(prod.brand + " " + prod.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\\'https://placehold.co/900x700/e9eee9/244b36?text=' + encodeURIComponent(prod.name) + '\\'">';
     },
     stockText: function (prod) {
