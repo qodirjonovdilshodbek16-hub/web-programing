@@ -1,5 +1,5 @@
 // pages/RepoDetail.jsx — route "/projects/:name": one repository + its last 3 commits (GitHub API)
-// Rajabbaev Nazarbek · 202637334
+// KODIRJONOV DILSHODBEK · 202637456
 
 function CommitList({ commits }) {
   if (commits.length === 0) return <p>No commits yet.</p>;
