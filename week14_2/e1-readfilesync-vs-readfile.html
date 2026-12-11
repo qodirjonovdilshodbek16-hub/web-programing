@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Week 14_2 | E1 · readFileSync vs readFile | Rajabbaev Nazarbek</title>
+<title>Week 14_2 | E1 · readFileSync vs readFile | Dilshodbek</title>
 <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -70,16 +70,16 @@ pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px;font-size:.
 </style>
 </head>
 <body>
-<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_2</span></div>
+<div class="top"><b>Dilshodbek</b><span>Web Programming · Week 14_2</span></div>
 <div class="wrap">
 <h1>E1 · readFileSync vs readFile</h1>
 <p class="lead">The heartbeat below runs on the same single thread as your code. <code>readFileSync</code> makes everything wait until the file is read, so the heartbeat <b>stops</b>. <code>readFile</code> returns at once and calls you back later, so the heartbeat keeps going. Watch the order of the log lines too.</p>
 <div id="root"></div>
 </div>
-<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<footer>&copy; 2026 Dilshodbek · Gachon University</footer>
 <script type="text/babel">
 const { useState, useEffect } = React;
-const FILES = {"read-demo.js": "// read-demo.js — readFileSync (waits) vs readFile (callback later). Run: node read-demo.js\nconst fs = require(\"fs\");\nconst path = require(\"path\");\nconst file = path.join(__dirname, \"notes.txt\");\n\nconsole.log(\"=== fs.readFileSync ===\");\nconsole.log(\"1. before reading\");\nconst text = fs.readFileSync(file, \"utf8\");          // the program stops here until the file is read\nconsole.log(\"2. got \" + text.length + \" characters (the program waited for them)\");\nconsole.log(\"3. after reading\");\n\nconsole.log(\"\\n=== fs.readFile ===\");\nconsole.log(\"1. before reading\");\nfs.readFile(file, \"utf8\", (err, data) => {           // runs later, when the file is ready\n  if (err) return console.error(\"Could not read the file:\", err.message);\n  console.log(\"3. callback: got \" + data.length + \" characters\");\n});\nconsole.log(\"2. after readFile() (this line did not wait)\");\n", "notes.txt": "Week 14_2 notes (Rajabbaev Nazarbek)\n- readFileSync waits until the whole file is read. Nothing else can run meanwhile.\n- readFile starts reading and returns at once. Node calls my callback when the file is ready.\n- A server should use the async version, so one slow file does not freeze every other visitor.\n"};
+const FILES = {"read-demo.js": "// read-demo.js — readFileSync (waits) vs readFile (callback later). Run: node read-demo.js\nconst fs = require(\"fs\");\nconst path = require(\"path\");\nconst file = path.join(__dirname, \"notes.txt\");\n\nconsole.log(\"=== fs.readFileSync ===\");\nconsole.log(\"1. before reading\");\nconst text = fs.readFileSync(file, \"utf8\");          // the program stops here until the file is read\nconsole.log(\"2. got \" + text.length + \" characters (the program waited for them)\");\nconsole.log(\"3. after reading\");\n\nconsole.log(\"\\n=== fs.readFile ===\");\nconsole.log(\"1. before reading\");\nfs.readFile(file, \"utf8\", (err, data) => {           // runs later, when the file is ready\n  if (err) return console.error(\"Could not read the file:\", err.message);\n  console.log(\"3. callback: got \" + data.length + \" characters\");\n});\nconsole.log(\"2. after readFile() (this line did not wait)\");\n", "notes.txt": "Week 14_2 notes (Dilshodbek)\n- readFileSync waits until the whole file is read. Nothing else can run meanwhile.\n- readFile starts reading and returns at once. Node calls my callback when the file is ready.\n- A server should use the async version, so one slow file does not freeze every other visitor.\n"};
 const REAL_RUN = "=== fs.readFileSync ===\n1. before reading\n2. got 309 characters (the program waited for them)\n3. after reading\n\n=== fs.readFile ===\n1. before reading\n2. after readFile() (this line did not wait)\n3. callback: got 309 characters\n";
 
 function CodeViewer({ files }) {
