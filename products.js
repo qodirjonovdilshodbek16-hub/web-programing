@@ -486,7 +486,7 @@
       /* Exact-model product photos sourced from product listings/manufacturer pages.
          Unverified products use a labelled placeholder rather than a random image. */
       var productPhotos = {
-        3: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85",
+        3: "https://www.apple.com/v/iphone-air/h/images/overview/welcome/hero__c8vidxwr9imq_xlarge.jpg",
         4: "https://lcdn.mediagalaxy.ro/media/catalog/product/i/p/iphone_16e_white_05_958d8b4e.jpg",
         5: "https://altel.kz/images/eshop/1774379148-Samsung%20S26%20Cobalt%20Violet%20%282%29.png",
         8: "https://www.samsung-online.com.ua/uploads/shop/products/large/8f83d93860572ccfc20de6f81911de66.jpg",
@@ -495,7 +495,7 @@
         31: "https://www.planetetechnologie.com/161739-large_default/sonos-era-100-noir-.jpg",
         38: "https://api.samsungmobilepress.com/file/5495BF8144384EE8F4F31254738F9871BE8B11EB552D4F792499937805A123A53F051E9A7FAC6A8499AC9150BD986600DE33B0D2CFACD9366B09B2236275808A365F198DAB89B4ED9C19B4469290D41ED67D25E9E2C78856B69FF004CD241287E29EA0C5F10FCFF6034D6FDBC5CCE88D9501769CA79AA6D90082761A2D8ACD51056A27706657D24F572CC88E2732F47F",
         41: "https://qa.gosportme.com/cdn/shop/files/010-02863-21.png?v=1716393039",
-        42: "https://1pc.co.il/images/thumbs/0218955_-logitech-mx-master-3s-graphite.jpeg",
+        42: "https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png",
         43: "https://api.e-server.com.ua/storage/147795/U0817367_big.jpg",
         44: "https://i.allo.ua/media/catalog/product/cache/3/image/710x600/602f0fa2c1f0d1ba5e241f914e856ff9/3/3/339610641.webp",
         46: "https://www.ankerjapan.com/cdn/shop/files/A1367-BLACK.jpg?crop=center&height=582&v=1701149313&width=582",
