@@ -36,7 +36,7 @@ footer{border-top:1px solid var(--line);padding:21px 0 30px;text-align:center;co
       <span class="eyebrow"><span class="spark">✦</span> Gachon University · Web Programming</span>
       <h1>Learn it.<br><span>Build it.</span></h1>
       <p class="intro">My homework space — a growing collection of weekly exercises, coding practice and small steps forward.</p>
-      <div class="student"><span class="avatar">DK</span><span><b>Dilshodbek Kodirjonov</b><small>Student ID 202637546 · 2026</small></span></div>
+      <div class="student"><span class="avatar">DK</span><span><b>Dilshodbek Kodirjonov</b><small>Web Programming · 2026</small></span></div>
     </div>
     <aside class="feature"><span class="orbit"></span><div class="feature-label">The learning archive</div><div class="feature-number" id="featureNumber">—</div><div class="feature-caption">Weekly modules, collected<br>in one place.</div><span class="stamp">Keep creating ✦</span></aside>
   </section>
@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:21px 0 30px;text-align:center;co
    (data.tree||[]).forEach(function(item){if(item.type==="blob"){var root=item.path.split("/")[0];if(folders[root])folders[root].push(item);}});
    var names=Object.keys(folders).sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true});});
    names.forEach(function(name,i){allCards.push(createCard(name,folders[name],i));});
-   ["Week 14.1","Week 14.2"].forEach(function(name,i){if(!names.some(function(n){return n.toLowerCase()===name.toLowerCase();})){var placeholder=createCard(name,[],names.length+i);placeholder.dataset.name=name.toLowerCase();placeholder.dataset.ready="no";placeholder.querySelector(".week-desc").textContent="Week section restored. Original exercise files are now available in this repository.";placeholder.querySelector(".file-count").textContent="0 files";placeholder.querySelector(".week-link").removeAttribute("href");placeholder.querySelector(".week-link").textContent="Awaiting original files";allCards.push(placeholder);}});
+   ["Week 14.1","Week 14.2"].forEach(function(name,i){if(!names.some(function(n){return pretty(n).toLowerCase()===name.toLowerCase();})){var placeholder=createCard(name,[],names.length+i);placeholder.dataset.name=name.toLowerCase();placeholder.dataset.ready="no";placeholder.querySelector(".week-desc").textContent="Week section restored. Original exercise files are now available in this repository.";placeholder.querySelector(".file-count").textContent="0 files";placeholder.querySelector(".week-link").removeAttribute("href");placeholder.querySelector(".week-link").textContent="Awaiting original files";allCards.push(placeholder);}});
    var pages=allCards.reduce(function(n,c){return n+(c.dataset.ready==="yes"?1:0);},0);
    document.getElementById("weekTotal").textContent=names.length;
    document.getElementById("pageTotal").textContent=pages;
