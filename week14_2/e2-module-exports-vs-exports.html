@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Week 14_2 | E2 · module.exports vs exports | Rajabbaev Nazarbek</title>
+<title>Week 14_2 | E2 · module.exports vs exports | Dilshodbek</title>
 <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -69,13 +69,13 @@ textarea{min-height:170px;font-family:ui-monospace,monospace;font-size:.85rem}
 </style>
 </head>
 <body>
-<div class="top"><b>Rajabbaev Nazarbek</b><span>ID 202637334 · K0126002 Web Programming · Week 14_2</span></div>
+<div class="top"><b>Dilshodbek</b><span>Web Programming · Week 14_2</span></div>
 <div class="wrap">
 <h1>E2 · module.exports vs exports</h1>
 <p class="lead"><code>require()</code> always returns <code>module.exports</code>. At the start, <code>exports</code> is just a second name for that same object, so adding properties to it works. But <code>exports = {…}</code> points the name at a <b>new</b> object, and <code>require()</code> still returns the old, empty one. Run each version through my mini <code>require()</code>.</p>
 <div id="root"></div>
 </div>
-<footer>&copy; 2026 Nazarbek · Gachon University</footer>
+<footer>&copy; 2026 Dilshodbek · Gachon University</footer>
 <script type="text/babel">
 const { useState, useEffect } = React;
 const FILES = {"math-module-exports.js": "// ✅ replaces the whole exported object\nfunction add(a, b) { return a + b; }\nfunction multiply(a, b) { return a * b; }\nmodule.exports = { add, multiply };\n", "math-exports-shortcut.js": "// ✅ adds properties to the object that exports already points to (the same object as module.exports)\nexports.add = (a, b) => a + b;\nexports.multiply = (a, b) => a * b;\n", "math-broken.js": "// ❌ points the local variable \"exports\" at a NEW object; module.exports is still the old, empty one\nexports = {\n  add: (a, b) => a + b,\n  multiply: (a, b) => a * b,\n};\n", "main.js": "// main.js — require() always returns module.exports. Run: node main.js\nconst a = require(\"./math-module-exports\");\nconst b = require(\"./math-exports-shortcut\");\nconst c = require(\"./math-broken\");\n\nconsole.log(\"module.exports = {...} ->\", a, \"add(2, 3) =\", a.add(2, 3));\nconsole.log(\"exports.add = ...       ->\", b, \"add(2, 3) =\", b.add(2, 3));\nconsole.log(\"exports = {...}         ->\", c, \"add is\", typeof c.add);\n"};
