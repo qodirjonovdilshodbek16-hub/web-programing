@@ -29,10 +29,10 @@ curl -X POST http://localhost:3001/api/contact -H "Content-Type: application/jso
 ## Put it online with Render (free)
 GitHub Pages can only host files, so the server needs a host that runs Node.js.
 1. Sign in at https://render.com with GitHub.
-2. **New → Web Service** → choose the repository `rajabbaevdilshodbek21-glitch/web-programming`.
+2. **New → Web Service** → choose the repository `qodirjonovdilshodbek16-hub/web-programing`.
 3. Settings: **Root Directory** `week14_2/portfolio-server` · **Runtime** Node · **Build Command** `npm install` ·
    **Start Command** `npm start` · **Instance Type** Free.
-4. **Environment Variables**: `ALLOWED_ORIGIN` = `https://rajabbaevdilshodbek21-glitch.github.io` (Render sets `PORT` by itself).
+4. **Environment Variables**: `ALLOWED_ORIGIN` = `https://qodirjonovdilshodbek16-hub.github.io` (Render sets `PORT` by itself).
 5. Create the service. When it shows **Live**, copy its address, e.g. `https://your-app.onrender.com`.
 6. On GitHub, edit `week14_1/github-portfolio/config.js` and set
    `const CONTACT_API_URL = "https://your-app.onrender.com/api/contact";` → commit.
