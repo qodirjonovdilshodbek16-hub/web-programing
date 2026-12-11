@@ -5,13 +5,13 @@ document.addEventListener("DOMContentLoaded", function () {
   var hero = document.getElementById("heroArt");
   if (hero) hero.innerHTML = [7, 22, 13, 50].map(function (id) {
     var p = pick(id);
-    return '<a href="product.html?id=' + id + '" aria-label="' + S.esc(p.name) + '">' + S.art(p, 0) + "</a>";
+    return '<a href="product.html?id=' + id + '" aria-label="' + S.esc(p.name) + '">' + S.photo(p) + "</a>";
   }).join("");
 
   var cats = document.getElementById("catTiles");
   if (cats) cats.innerHTML = Object.keys(S.cats).map(function (k) {
     var list = P.filter(function (x) { return x.cat === k; });
-    return '<a class="cat" href="shop.html?cat=' + k + '">' + S.art(list[0], 0) + "<b>" + S.cats[k] + "</b><small>" + list.length + " products</small></a>";
+    return '<a class="cat" href="shop.html?cat=' + k + '">' + S.photo(list[0]) + "<b>" + S.cats[k] + "</b><small>" + list.length + " products</small></a>";
   }).join("");
 
   S.render(document.getElementById("newGrid"), P.filter(function (x) { return x.isNew; }).slice(0, 8));
