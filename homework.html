@@ -230,7 +230,7 @@
     });
     pages.forEach(function (f) {
       var relative = f.path.slice(name.length + 1);
-      links.appendChild(makeLink(WEB + enc(f.path), "Open " + relative));
+      links.appendChild(makeLink(WEB + enc(f.path), /(^|\/)index\.html?$/i.test(f.path) ? "Open page" : "Open " + relative));
     });
     links.appendChild(makeLink(GH + "tree/main/" + enc(name), "View files", true));
     card.append(h, p, links);
