@@ -3,7 +3,7 @@
 // • runs the fetch in useEffect and re-runs when the URL changes
 // • aborts the old request in the cleanup, so a slow old answer can never replace the new page
 // • caches answers in a Map keyed by URL, so coming back to a page costs no new request
-// Rajabbaev Nazarbek · 202637334
+// Kodirjonov Dilshodbek · 202637546
 
 const fetchCache = new Map();
 
