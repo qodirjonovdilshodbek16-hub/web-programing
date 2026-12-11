@@ -1,5 +1,5 @@
 // Layout.jsx — header + NavLink navbar + footer shared by every page; <Outlet /> shows the current page
-// Kodirjonov Dilshodbek · 202637546
+// Kodirjonov Dilshodbek · 202637456
 
 function Layout() {
   const { pathname } = useLocation();
