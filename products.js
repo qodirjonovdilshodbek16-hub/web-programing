@@ -486,6 +486,21 @@
       /* Exact-model product photos sourced from product listings/manufacturer pages.
          Unverified products use a labelled placeholder rather than a random image. */
       var productPhotos = {
+        3: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85",
+        4: "https://lcdn.mediagalaxy.ro/media/catalog/product/i/p/iphone_16e_white_05_958d8b4e.jpg",
+        5: "https://altel.kz/images/eshop/1774379148-Samsung%20S26%20Cobalt%20Violet%20%282%29.png",
+        8: "https://www.samsung-online.com.ua/uploads/shop/products/large/8f83d93860572ccfc20de6f81911de66.jpg",
+        16: "https://www.notebookcheck.se/fileadmin/Notebooks/News/_nc5/xps14.png",
+        28: "https://www.profesionaldj.es/134771-large_default/sennheiser-momentum-4-wireless-black.jpg",
+        31: "https://www.planetetechnologie.com/161739-large_default/sonos-era-100-noir-.jpg",
+        38: "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000407293560/image1-2000407293560",
+        41: "https://qa.gosportme.com/cdn/shop/files/010-02863-21.png?v=1716393039",
+        42: "https://tms.co.il/image/catalog/products/910-006561/XcrRvWCpbb.jpg",
+        43: "https://api.e-server.com.ua/storage/147795/U0817367_big.jpg",
+        44: "https://i.allo.ua/media/catalog/product/cache/3/image/710x600/602f0fa2c1f0d1ba5e241f914e856ff9/3/3/339610641.webp",
+        46: "https://pimcdn.sharafdg.com/cdn-cgi/image/width%3D600%2Cheight%3D600%2Cfit%3Dpad%2Cformat%3Dwebp%2Cquality%3D70/images/S400873748_1?1732193232%3Fg=0",
+        48: "https://www.firstshop.co.za/cdn/shop/products/mu-pe1t0s-external-solid-state-drives-34955856871588_grande.png?v=1664472549",
+        52: "https://techtack.com.au/cdn/shop/files/s1_8940608d-db3e-4297-94e2-d09d8cf57453.png?v=1754117113&width=3840",
         1: "https://media.ldlc.com/r1600/ld/products/00/06/27/51/LD0006275160.jpg",
         2: "https://re.now/cdn/shop/files/OPM-3146_Apple_iPhone17Pro_blue_image1.png?v=1760020632",
         6: "https://bfasset.costco-static.com/U447IH35/as/js99z6rqvfmpj7z9m64qcm/4000443636-894_cobaltviolet_1?auto=webp&format=jpg",
