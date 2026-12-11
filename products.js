@@ -529,7 +529,7 @@
       };
       var src = productPhotos[prod.id];
       if (!src) src = "https://placehold.co/900x700/e9eee9/244b36?text=" + encodeURIComponent(prod.name);
-      return '<img class="product-photo" src="' + src + '" alt="' + esc(prod.brand + " " + prod.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\\'https://placehold.co/900x700/e9eee9/244b36?text=' + encodeURIComponent(prod.name) + '\\'">';
+      return '<img class="product-photo" src="' + src + '" alt="' + esc(prod.brand + " " + prod.name) + '" loading="lazy" onerror="this.onerror=null;this.src=&quot;https://placehold.co/900x700/e9eee9/244b36?text=' + encodeURIComponent(prod.name) + '&quot;">';
     },
     stockText: function (prod) {
       return prod.stock <= 5 ? "Only " + prod.stock + " left" : "In stock";
