@@ -1,8 +1,6 @@
 # Week 14_2 Practice: Student Grade Calculator (Node.js command line + fs)
 
-Rajabbaev Nazarbek · Student ID 202637334
-
-```bash
+Dilshodbek · ```bash
 cd week14_2/grade-calculator
 node grades.js                 # reads students.json
 node grades.js my-class.json   # or any other file
