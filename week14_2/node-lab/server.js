@@ -1,6 +1,6 @@
 // server.js — a small web server made with Node's built-in http module (no Express)
 // Start it with: npm start
-// Dilshodbek · 
+// KODIRJONOV DILSHODBEK · 
 
 require("dotenv").config(); // copies the values from .env (like PORT) into process.env
 
