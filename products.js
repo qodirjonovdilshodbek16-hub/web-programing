@@ -482,6 +482,18 @@
 
     /* ---- rendering ---- */
     art: function (prod, colorIndex) { return window.Art ? window.Art.draw(prod, colorIndex) : ""; },
+    photo: function (prod) {
+      var photos = {
+        phones: "https://images.unsplash.com/photo-1511709268805-3e7a8f4b6f2a?auto=format&fit=crop&w=900&q=85",
+        laptops: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+        tablets: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85",
+        audio: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85",
+        wearables: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
+        accessories: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=85",
+        gaming: "https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=900&q=85"
+      };
+      return '<img class="product-photo" src="' + (photos[prod.cat] || photos.accessories) + '" alt="' + esc(prod.brand + " " + prod.name) + '" loading="lazy">';
+    },
     stockText: function (prod) {
       return prod.stock <= 5 ? "Only " + prod.stock + " left" : "In stock";
     },
@@ -490,7 +502,7 @@
       var more = prod.colors.length > 5 ? "<small>+" + (prod.colors.length - 5) + "</small>" : "";
      return '<article class="pcard cat-' + prod.cat + '">' +
         '<a class="pthumb" href="product.html?id=' + prod.id + '" aria-label="View ' + esc(prod.name) + '" style="--tint:' + prod.colors[0].h + '">' +
-        Store.art(prod, 0) + (prod.isNew ? '<span class="pbadge">New</span>' : "") + "</a>" +
+        Store.photo(prod) + (prod.isNew ? '<span class="pbadge">New</span>' : "") + "</a>" +
         '<div class="pbody"><p class="pbrand">' + esc(prod.brand) + "</p>" +
         '<h3><a href="product.html?id=' + prod.id + '">' + esc(prod.name) + "</a></h3>" +
         '<p class="pshort">' + esc(prod.short) + "</p>" +
