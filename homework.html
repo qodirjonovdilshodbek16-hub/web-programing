@@ -199,91 +199,84 @@
 </main>
 <footer>© 2026 KODIRJONOV DILSHODBEK · 202637546 · K0126002 Web Programming</footer>
 <script>
-/* Reads the whole GitHub repository (one request) and builds the cards.
-   For every folder it finds the real .html file, so "Open page" always works.
-   New folders you upload appear here by themselves. */
 (function () {
   var USER = "qodirjonovdilshodbek16-hub", REPO = "web-programing";
   var grid = document.getElementById("grid");
-  var TREE = "https://github.com/" + USER + "/" + REPO + "/tree/main/";
-  var BLOB = "https://github.com/" + USER + "/" + REPO + "/blob/main/";
-
-  function enc(path) { return path.split("/").map(encodeURIComponent).join("/"); }
-  function nums(name) { return (name.match(/\d+/g) || []).map(Number); }
-  function cmp(a, b) {
-    var x = nums(a), y = nums(b);
-    for (var i = 0; i < Math.max(x.length, y.length); i++) {
-      var d = (x[i] || 0) - (y[i] || 0);
-      if (d) return d;
-    }
-    return a.localeCompare(b);
+  var API = "https://api.github.com/repos/" + USER + "/" + REPO + "/git/trees/HEAD?recursive=1";
+  var WEB = "https://" + USER + ".github.io/" + REPO + "/";
+  var GH = "https://github.com/" + USER + "/" + REPO + "/";
+  function enc(p) { return p.split("/").map(encodeURIComponent).join("/"); }
+  function label(n) {
+    if (/^week/i.test(n)) return "Week " + n.replace(/^week\s*/i, "");
+    return n.replace(/\.html?$/i, "").replace(/[-_]/g, " ");
   }
-  function label(name) {
-    if (/^week/i.test(name)) return "Week " + name.replace(/^week\s*/i, "");
-    var n = name.replace(/\.html?$/i, "");
-    return n.charAt(0).toUpperCase() + n.slice(1);
-  }
-  function link(href, text, blank) {
+  function makeLink(href, text, blank) {
     var a = document.createElement("a");
     a.href = href; a.textContent = text;
     if (blank) { a.target = "_blank"; a.rel = "noopener"; }
     return a;
   }
-  function card(name, pages, codeHref) {
-    var a = document.createElement("article"); a.className = "card";
+  function makeCard(name, files) {
+    var card = document.createElement("article"); card.className = "card";
     var h = document.createElement("h2"); h.textContent = label(name);
     var p = document.createElement("p"); p.className = "path"; p.textContent = name;
-    var l = document.createElement("div"); l.className = "links";
-    if (pages.length) {
-      l.append(link(enc(pages[0]), "Open page"));
-      pages.slice(1).forEach(function (pg) {
-        l.append(link(enc(pg), pg.split("/").pop()));
-      });
-    } else {
-      l.append(link(enc(name) + "/", "Open page"));
-    }
-    l.append(link(codeHref, "View code", true));
-    a.append(h, p, l);
-    return a;
-  }
-  /* best page first: index.html, then shallowest path, then name */
-  function sortPages(list) {
-    return list.sort(function (a, b) {
-      var ai = /(^|\/)index\.html?$/i.test(a) ? 0 : 1;
-      var bi = /(^|\/)index\.html?$/i.test(b) ? 0 : 1;
-      return (ai - bi) || (a.split("/").length - b.split("/").length) || cmp(a, b);
+    var links = document.createElement("div"); links.className = "links";
+    var pages = files.filter(function (f) {
+      return f.size > 0 && /\.html?$/i.test(f.path);
+    }).sort(function (a, b) {
+      var ai = /(^|\/)index\.html?$/i.test(a.path) ? 0 : 1;
+      var bi = /(^|\/)index\.html?$/i.test(b.path) ? 0 : 1;
+      return ai - bi || a.path.localeCompare(b.path);
     });
+    pages.forEach(function (f) {
+      var relative = f.path.slice(name.length + 1);
+      links.appendChild(makeLink(WEB + enc(f.path), "Open " + relative));
+    });
+    links.appendChild(makeLink(GH + "tree/main/" + enc(name), "View files", true));
+    card.append(h, p, links);
+    return card;
   }
-
-  fetch("https://api.github.com/repos/" + USER + "/" + REPO + "/git/trees/HEAD?recursive=1")
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-    .then(function (data) {
-      var tree = data.tree || [];
-      var dirs = {};
-      /* every top-level folder gets a card, even if it has no .html file */
-      tree.forEach(function (t) {
-        if (t.type === "tree" && t.path.indexOf("/") === -1 && t.path.charAt(0) !== ".") dirs[t.path] = dirs[t.path] || [];
-      });
-      tree.forEach(function (t) {
-        if (t.type === "blob" && t.path.indexOf("/") > -1 && /\.html?$/i.test(t.path)) {
-          var top = t.path.split("/")[0];
-          if (dirs[top]) dirs[top].push(t.path);
-        }
-      });
-      var names = Object.keys(dirs);
-      var weeks = names.filter(function (n) { return /^week/i.test(n); }).sort(cmp);
-      var others = names.filter(function (n) { return !/^week/i.test(n); }).sort(cmp);
-      var hasPortfolio = tree.some(function (t) { return t.type === "blob" && t.path === "portfolio.html"; });
-      var out = [];
-      if (hasPortfolio) out.push(card("portfolio.html", ["portfolio.html"], BLOB + "portfolio.html"));
-      weeks.concat(others).forEach(function (n) {
-        out.push(card(n, sortPages(dirs[n]), TREE + enc(n)));
-      });
-      if (!out.length) return;
-      grid.textContent = "";
-      out.forEach(function (c) { grid.append(c); });
-    })
-    .catch(function () { /* keep the built-in cards */ });
+  grid.textContent = "Loading assignments…";
+  fetch(API).then(function (r) {
+    if (!r.ok) throw new Error("GitHub API unavailable");
+    return r.json();
+  }).then(function (data) {
+    var tree = data.tree || [], folders = {};
+    tree.forEach(function (item) {
+      if (item.type === "tree" && item.path.indexOf("/") === -1 && item.path.charAt(0) !== ".") {
+        folders[item.path] = [];
+      }
+    });
+    tree.forEach(function (item) {
+      if (item.type === "blob") {
+        var top = item.path.split("/")[0];
+        if (folders[top]) folders[top].push(item);
+      }
+    });
+    var cards = [];
+    var portfolio = tree.find(function (x) { return x.type === "blob" && x.path === "portfolio.html" && x.size > 0; });
+    if (portfolio) {
+      var pc = document.createElement("article"); pc.className = "card";
+      var ph = document.createElement("h2"); ph.textContent = "Portfolio";
+      var pp = document.createElement("p"); pp.className = "path"; pp.textContent = "portfolio.html";
+      var pl = document.createElement("div"); pl.className = "links";
+      pl.append(makeLink(WEB + "portfolio.html", "Open page"), makeLink(GH + "blob/main/portfolio.html", "View code", true));
+      pc.append(ph, pp, pl); cards.push(pc);
+    }
+    Object.keys(folders).sort(function (a, b) {
+      var ax = a.match(/\d+/g) || [], bx = b.match(/\d+/g) || [];
+      for (var i = 0; i < Math.max(ax.length, bx.length); i++) {
+        var d = Number(ax[i] || 0) - Number(bx[i] || 0);
+        if (d) return d;
+      }
+      return a.localeCompare(b);
+    }).forEach(function (name) { cards.push(makeCard(name, folders[name])); });
+    grid.textContent = "";
+    if (!cards.length) { grid.textContent = "No assignment folders found."; return; }
+    cards.forEach(function (c) { grid.appendChild(c); });
+  }).catch(function () {
+    grid.textContent = "Could not load assignments right now. Please open the repository files on GitHub.";
+  });
 })();
 </script>
 </body>
