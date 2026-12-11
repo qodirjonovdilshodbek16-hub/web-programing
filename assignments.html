@@ -30,10 +30,84 @@ footer{padding:22px 0 30px;border-top:1px solid var(--line);text-align:center;co
 <script>
 (function(){
 "use strict";
-var USER="qodirjonovdilshodbek16-hub",REPO="web-programing",API="https://api.github.com/repos/"+USER+"/"+REPO+"/git/trees/HEAD?recursive=1";
-var root=document.getElementById("weeks"),status=document.getElementById("status"),search=document.getElementById("search"),empty=document.getElementById("empty"),groups=[];
-function nice(s){var m=s.match(/^week\s*(\d+)[._-]\s*([12])$/i);if(m)return "Week "+m[1]+"."+m[2];return s.replace(/[_-]/g," ").replace(/\.html?$/i,"").replace(/\b\w/g,function(c){return c.toUpperCase();});}
-function render(){var q=search.value.trim().toLowerCase(),shown=0;root.replaceChildren();groups.forEach(function(g,i){var files=g.files.filter(function(f){return(g.name+" "+f.path+" "+nice(f.path.split("/").pop())).toLowerCase().includes(q);});if(!files.length&&!g.pending)return;if(g.pending&&q&&!g.name.toLowerCase().includes(q))return;shown++;var card=document.createElement("section");card.className="week"+(g.pending?" pending":"");var head=document.createElement("div");head.className="week-head";var icon=document.createElement("span");icon.className="week-icon";icon.textContent=["💻","⌨️","🖥️","🧩","⚡"][i%5];var count=document.createElement("span");count.className="count";count.textContent=files.length+" "+(files.length===1?"exercise":"exercises");head.append(icon,count);var title=document.createElement("h2");title.textContent=g.name;card.append(head,title);if(g.pending){var note=document.createElement("p");note.className="task-name";note.textContent="No exercise files are currently stored in this week folder.";card.append(note);}files.forEach(function(f){var row=document.createElement("div");row.className="task";var label=document.createElement("span");label.className="task-name";label.textContent=nice(f.path.split("/").pop());var link=document.createElement("a");link.href="run.html?source="+encodeURIComponent(f.path);link.textContent="Preview ↗";row.append(label,link);card.append(row);});root.append(card);});empty.style.display=shown?"none":"block";if(!groups.length)empty.textContent="No weekly exercises were found in the repository.";}
-fetch(API).then(function(r){if(!r.ok)throw Error("GitHub API returned "+r.status);return r.json();}).then(function(data){var map={};(data.tree||[]).forEach(function(f){if(f.type!=="blob"||!f.size||!/^week/i.test(f.path)||!(/(?:\.html?|html)$/i.test(f.path)||/\/task_1$/i.test(f.path)))return;var key=f.path.split("/")[0];(map[key]||(map[key]=[])).push(f);});groups=Object.keys(map).sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true});}).map(function(name){return{name:nice(name),files:map[name].sort(function(a,b){return a.path.localeCompare(b.path,undefined,{numeric:true});}),pending:false};});["Week 5.2","Week 14.1","Week 14.2"].forEach(function(name){if(!groups.some(function(g){return g.name.toLowerCase()===name.toLowerCase();}))groups.push({name:name,files:[],pending:true});});groups.sort(function(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true});});var total=groups.reduce(function(n,g){return n+g.files.length;},0);document.getElementById("weeksCount").textContent=groups.length;document.getElementById("tasksCount").textContent=total;status.textContent=total+" exercises · "+groups.length+" weeks";render();}).catch(function(e){status.textContent="Could not load";empty.style.display="block";empty.textContent="Assignments could not load right now. Refresh the page to try again.";});search.addEventListener("input",render);
+var USER="qodirjonovdilshodbek16-hub",REPO="web-programing",BRANCH="main";
+var API="https://api.github.com/repos/"+USER+"/"+REPO+"/git/trees/"+BRANCH+"?recursive=1";
+var GH="https://github.com/"+USER+"/"+REPO+"/tree/"+BRANCH+"/";
+var root=document.getElementById("weeks"),status=document.getElementById("status"),search=document.getElementById("search"),empty=document.getElementById("empty");
+var groups=[];
+function parseWeek(folder){
+ var m=folder.match(/^week\s*(\d+)\s*[._-]\s*(\d+)$/i);
+ if(!m)m=folder.match(/^week(\d+)\s*[._-]\s*(\d+)$/i);
+ if(!m)return null;
+ var major=Number(m[1]),minor=Number(m[2]);
+ return major>=2&&major<=14?{major:major,minor:minor}:null;
+}
+function niceWeek(folder){
+ var p=parseWeek(folder);
+ return p?"Week "+p.major+"."+p.minor:folder;
+}
+function isHtmlWork(path){
+ return /(?:\.html?|html)$/i.test(path);
+}
+function fileLabel(path){
+ var name=path.split("/").pop();
+ var compact=name.replace(/\s+/g,"");
+ var oldStyle=compact.match(/^(\d+)c?html$/i);
+ if(oldStyle)return "Exercise "+oldStyle[1];
+ return name.replace(/\s*\.html?$/i,"").replace(/[_-]+/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
+}
+function encodedPath(path){return path.split("/").map(encodeURIComponent).join("/");}
+function render(){
+ var q=search.value.trim().toLowerCase(),shown=0,total=0;
+ root.replaceChildren();
+ groups.forEach(function(g,i){
+  var matching=g.files.filter(function(f){return !q||(g.name+" "+fileLabel(f.path)+" "+f.path).toLowerCase().includes(q);});
+  if(q&&!matching.length&&!g.name.toLowerCase().includes(q))return;
+  shown++;total+=matching.length;
+  var card=document.createElement("section");card.className="week";
+  var head=document.createElement("div");head.className="week-head";
+  var icon=document.createElement("span");icon.className="week-icon";icon.textContent=["💻","⌨️","🖥️","🧩","⚡"][i%5];
+  var count=document.createElement("span");count.className="count";count.textContent=matching.length+" "+(matching.length===1?"exercise":"exercises");
+  head.append(icon,count);
+  var title=document.createElement("h2");title.textContent=g.name;
+  card.append(head,title);
+  matching.forEach(function(f){
+   var row=document.createElement("div");row.className="task";
+   var label=document.createElement("span");label.className="task-name";label.textContent=fileLabel(f.path);
+   var link=document.createElement("a");link.href="run.html?source="+encodeURIComponent(f.path);link.textContent="Preview ↗";
+   row.append(label,link);card.append(row);
+  });
+  var folderRow=document.createElement("div");folderRow.className="task";
+  var folderLabel=document.createElement("span");folderLabel.className="task-name";folderLabel.textContent="Complete week folder";
+  var folderLink=document.createElement("a");folderLink.href=GH+encodedPath(g.folder);folderLink.target="_blank";folderLink.rel="noopener";folderLink.textContent="All files ↗";
+  folderRow.append(folderLabel,folderLink);card.append(folderRow);
+  root.append(card);
+ });
+ empty.style.display=shown?"none":"block";
+ if(!shown)empty.textContent="No matching weekly assignments. Try another search.";
+ status.textContent=shown+" weeks · "+total+" openable HTML exercises";
+}
+fetch(API).then(function(r){if(!r.ok)throw Error("GitHub API returned "+r.status);return r.json();}).then(function(data){
+ var map={};
+ (data.tree||[]).forEach(function(item){
+  if(item.type!=="blob"||!item.size)return;
+  var folder=item.path.split("/")[0],week=parseWeek(folder);
+  if(!week||!isHtmlWork(item.path))return;
+  if(!map[folder])map[folder]=[];
+  map[folder].push({path:item.path});
+ });
+ groups=Object.keys(map).map(function(folder){return{folder:folder,name:niceWeek(folder),week:parseWeek(folder),files:map[folder].sort(function(a,b){return a.path.localeCompare(b.path,undefined,{numeric:true});})};});
+ groups.sort(function(a,b){return a.week.major-b.week.major||a.week.minor-b.week.minor;});
+ var total=groups.reduce(function(n,g){return n+g.files.length;},0);
+ document.getElementById("weeksCount").textContent=groups.length;
+ document.getElementById("tasksCount").textContent=total;
+ status.textContent=groups.length+" weeks · "+total+" exercises";
+ render();
+}).catch(function(){
+ status.textContent="Could not load";
+ empty.style.display="block";
+ empty.textContent="Assignments could not load right now. Refresh the page to try again.";
+});
+search.addEventListener("input",render);
 })();
 </script></body></html>
