@@ -500,7 +500,7 @@
         44: "https://i.allo.ua/media/catalog/product/cache/3/image/710x600/602f0fa2c1f0d1ba5e241f914e856ff9/3/3/339610641.webp",
         46: "https://www.ankerjapan.com/cdn/shop/files/A1367-BLACK.jpg?crop=center&height=582&v=1701149313&width=582",
         48: "https://www.firstshop.co.za/cdn/shop/products/mu-pe1t0s-external-solid-state-drives-34955856871588_grande.png?v=1664472549",
-        52: "https://techtack.com.au/cdn/shop/files/s1_8940608d-db3e-4297-94e2-d09d8cf57453.png?v=1754117113&width=3840",
+        52: "https://cdn.cloudflare.steamstatic.com/steamdeck/images/steamdeck/steamdeck_oled_hero.png",
         1: "https://media.ldlc.com/r1600/ld/products/00/06/27/51/LD0006275160.jpg",
         2: "https://re.now/cdn/shop/files/OPM-3146_Apple_iPhone17Pro_blue_image1.png?v=1760020632",
         6: "https://lh3.googleusercontent.com/PQS0KOU82tTCsOBdvn5mBl-srIscl1NwBVvIR8wsJKj3oC4-7i3QPtUrLRONTYSnj_w6re1y-0ANpsyajKcmGoiOLf5dEjYfC5c=w1604-h1200-rw-nu",
