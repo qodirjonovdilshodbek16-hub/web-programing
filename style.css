@@ -315,3 +315,22 @@ body{background:var(--bg)!important;color:var(--text)}
 nav.main a.on,nav.main a:hover{background:#e8f3e9}
 .pbadge{background:#eab308;color:#172b1c}
 @media(max-width:600px){.product-photo{height:155px}.pthumb .product-photo{height:165px}.pd-art .product-photo{height:300px}.hero{border-radius:0 0 22px 22px}}
+
+/* Image visibility fix: show the complete product, never crop the device */
+.product-photo,
+.pthumb .product-photo,
+.pd-art .product-photo,
+.line .th .product-photo,
+.hero-art .product-photo {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #fff;
+  padding: 12px;
+}
+.pthumb { background: #fff !important; }
+.pd-art { background: #fff !important; }
+.line .th { background: #fff !important; }
+@media(max-width:600px) {
+  .pthumb .product-photo { padding: 8px; }
+  .pd-art .product-photo { height: min(440px, 85vw); }
+}
